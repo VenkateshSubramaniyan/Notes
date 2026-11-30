@@ -55,6 +55,13 @@ details.la[open]>summary{margin-bottom:4px}
 body{font-variant-numeric:lining-nums}
 svg{font-family:Num,Georgia,'Noto Sans Tamil','Nirmala UI',Latha,'Tamil Sangam MN',serif}
 table,.dh,details>summary{font-variant-numeric:lining-nums tabular-nums}
+.pw{position:relative}
+.plr{position:absolute;left:0;right:0;top:100%;z-index:40;max-height:280px;overflow-y:auto;background:var(--card);border:1px solid var(--bd);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.2);margin-top:2px;text-align:left}
+.plr div{padding:6px 10px;cursor:pointer;font-size:.9rem;border-bottom:1px solid var(--bd)}
+.plr div:last-child{border-bottom:0}
+.plr div.on,.plr div[role=option]:hover{background:rgba(164,71,27,.14)}
+.plr small{display:block;color:var(--mu);font-size:.75rem}
+.plr div.hd{cursor:default;color:var(--mu);font-size:.72rem;padding:4px 10px;background:rgba(164,71,27,.05)}
 /* admin */
 .cn{display:block;margin:2px 0;padding:1px 6px;border-left:3px solid;border-radius:3px;font-weight:bold}.cng{color:#1f6b3d;background:rgba(46,125,79,.14);border-color:#2e7d4f}.cnb{color:#a22f2f;background:rgba(178,59,59,.14);border-color:#b23b3b}.cnm{color:#8a5a00;background:rgba(214,150,30,.18);border-color:#d6961e}.cnl .cn{display:inline-block;margin:0 4px 0 0}
 #adm{padding:8px 10px}
@@ -155,7 +162,7 @@ details.oc[open]>summary{margin-bottom:8px}
 <datalist id="yl"></datalist>
 <div><label>Date of birth</label><input id="dt" type="date"></div>
 <div><label>Time (24h, local)</label><input id="tm" type="time" value="06:00"></div>
-<div><label>Place</label><select id="pl"></select></div>
+<div class="pw"><label><span>Place</span> (type to search any city)</label><input id="pl" autocomplete="off" spellcheck="false" placeholder="e.g. Madurai, London, Austin" role="combobox" aria-expanded="false" aria-controls="plr" aria-autocomplete="list"><div id="plr" class="plr" role="listbox" hidden></div><div id="plh" class="n"></div></div>
 <div><label>Latitude (N+)</label><input id="la" type="number" step="0.0001"></div>
 <div><label>Longitude (E+)</label><input id="lo" type="number" step="0.0001"></div>
 <div><label>UTC offset (hours)</label><input id="tz" type="number" step="0.25" value="5.5"></div>
@@ -169,9 +176,46 @@ details.oc[open]>summary{margin-bottom:8px}
 const TN=[["Chennai",13.0827,80.2707],["Coimbatore",11.0168,76.9558],["Madurai",9.9252,78.1198],["Tiruchirappalli",10.7905,78.7047],["Salem",11.6643,78.146],["Tirunelveli",8.7139,77.7567],["Tiruppur",11.1085,77.3411],["Erode",11.341,77.7172],["Vellore",12.9165,79.1325],["Thoothukudi",8.7642,78.1348],["Thanjavur",10.787,79.1378],["Dindigul",10.3673,77.9803],["Kanchipuram",12.8342,79.7036],["Kumbakonam",10.9617,79.3881],["Karur",10.9601,78.0766],["Nagercoil",8.1833,77.4119],["Cuddalore",11.748,79.7714],["Hosur",12.7409,77.8253],["Tiruvannamalai",12.2253,79.0747],["Sivakasi",9.4533,77.7979],["Rajapalayam",9.4511,77.5561],["Pudukkottai",10.3833,78.8001],["Ramanathapuram",9.3639,78.8395],["Rameswaram",9.2876,79.3129],["Namakkal",11.2189,78.1677],["Karaikudi",10.0667,78.7833],["Kodaikanal",10.2381,77.4892],["Udhagamandalam (Ooty)",11.4102,76.695],["Nagapattinam",10.7672,79.8449],["Chidambaram",11.3993,79.6914],["Villupuram",11.9401,79.4861],["Mayiladuthurai",11.1018,79.652],["Palani",10.45,77.5167],["Theni",10.0104,77.4768],["Virudhunagar",9.585,77.957],["Tiruchendur",8.4955,78.1203],["Pollachi",10.6609,77.0048],["Arakkonam",13.084,79.67],["Ambur",12.7916,78.7167],["Krishnagiri",12.5186,78.2137],["Dharmapuri",12.1211,78.1582],["Perambalur",11.2342,78.8808],["Ariyalur",11.1401,79.0786],["Tenkasi",8.9594,77.3152],["Thiruvarur",10.7661,79.6344]];
 const IN=[["Mumbai",19.076,72.8777],["Delhi",28.6139,77.209],["Bengaluru",12.9716,77.5946],["Hyderabad",17.385,78.4867],["Kolkata",22.5726,88.3639],["Pune",18.5204,73.8567],["Ahmedabad",23.0225,72.5714],["Jaipur",26.9124,75.7873],["Lucknow",26.8467,80.9462],["Kochi",9.9312,76.2673],["Thiruvananthapuram",8.5241,76.9366],["Kozhikode",11.2588,75.7804],["Visakhapatnam",17.6868,83.2185],["Vijayawada",16.5062,80.648],["Tirupati",13.6288,79.4192],["Mysuru",12.2958,76.6394],["Mangaluru",12.9141,74.856],["Puducherry",11.9416,79.8083],["Bhopal",23.2599,77.4126],["Indore",22.7196,75.8577],["Nagpur",21.1458,79.0882],["Surat",21.1702,72.8311],["Patna",25.5941,85.1376],["Bhubaneswar",20.2961,85.8245],["Ranchi",23.3441,85.3096],["Raipur",21.2514,81.6296],["Chandigarh",30.7333,76.7794],["Amritsar",31.634,74.8723],["Kanpur",26.4499,80.3319],["Varanasi",25.3176,82.9739],["Dehradun",30.3165,78.0322],["Srinagar",34.0837,74.7973],["Guwahati",26.1445,91.7362],["Panaji",15.4909,73.8278]];
 const $=id=>document.getElementById(id),R=Math.PI/180,m360=x=>((x%360)+360)%360;
-(function(){let h='<option value="c">Custom (enter lat/long)</option><optgroup label="Tamil Nadu">';TN.forEach((c,i)=>h+=`<option value="t${i}">${c[0]}</option>`);h+='</optgroup><optgroup label="Major Indian cities">';IN.forEach((c,i)=>h+=`<option value="i${i}">${c[0]}</option>`);$('pl').innerHTML=h+'</optgroup>';
-function sel(){const v=$('pl').value;if(v=='c')return;const c=(v[0]=='t'?TN:IN)[+v.slice(1)];$('la').value=c[1];$('lo').value=c[2];$('tz').value=5.5}
-$('pl').onchange=sel;$('pl').value='t0';sel();$('dt').value=new Date().toISOString().slice(0,10);})();
+(function(){
+const LOC=[],seen=new Set(),add=(n,la,lo,sub)=>{const k=n.toLowerCase();if(seen.has(k))return;seen.add(k);LOC.push({n,la,lo,sub,z:'Asia/Kolkata'})};
+TN.forEach(c=>add(c[0],c[1],c[2],'Tamil Nadu, India'));IN.forEach(c=>add(c[0],c[1],c[2],'India'));
+const inp=$('pl'),box=$('plr'),hint=$('plh');let PZ=null,act=-1,items=[],seq=0,tmr=0;
+const cur=()=>{const [y,mo,d]=($('dt').value||'').split('-').map(Number),[hh,mi]=($('tm').value||'00:00').split(':').map(Number);return[y,mo,d,hh||0,mi||0]},
+fmt=o=>{const a=Math.abs(o),h=Math.floor(a),m=Math.round((a-h)*60);return'UTC'+(o<0?'-':'+')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+function tzOff(z,y,mo,d,hh,mi){try{const f=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}),
+off=ts=>{const q={};f.formatToParts(new Date(ts)).forEach(x=>q[x.type]=+x.value);return Date.UTC(q.year,q.month-1,q.day,q.hour%24,q.minute,q.second)-Math.floor(ts/1000)*1000},g=Date.UTC(y,mo-1,d,hh,mi);let o=off(g);o=off(g-o);return Math.round(o/36e5*10000)/10000}catch(x){return null}}
+function rz(){if(!PZ)return;const c=cur(),o=c[0]>=1000?tzOff(PZ,c[0],c[1],c[2],c[3],c[4]):null;if(o==null){hint.textContent=PZ+' · set the UTC offset manually';PZ=null;return}$('tz').value=o;hint.textContent=PZ+' · '+fmt(o)+' on the birth date'}
+function close(){box.hidden=true;act=-1;inp.setAttribute('aria-expanded','false')}
+function pick(it){inp.value=it.lbl||it.n;$('la').value=it.la;$('lo').value=it.lo;PZ=it.z||null;hint.textContent='';rz();close()}
+function render(loc,onl,msg){box.textContent='';items=[];
+const hd=t=>{const d=document.createElement('div');d.className='hd';d.textContent=t;box.appendChild(d)},
+row=it=>{const d=document.createElement('div');d.setAttribute('role','option');d.dataset.i=items.length;d.appendChild(document.createTextNode(it.lbl||it.n));const m=document.createElement('small');m.textContent=it.sub;d.appendChild(m);items.push(it);box.appendChild(d)};
+if(loc.length){hd('Built-in places');loc.forEach(row)}if(onl.length){hd('Online results');onl.forEach(row)}if(msg)hd(msg);
+act=-1;box.hidden=!box.childNodes.length;inp.setAttribute('aria-expanded',String(!box.hidden))}
+function hl(){[...box.querySelectorAll('[role=option]')].forEach((d,i)=>{d.classList.toggle('on',i==act);if(i==act&&d.scrollIntoView)d.scrollIntoView({block:'nearest'})})}
+function find(){const q=inp.value.trim();clearTimeout(tmr);const my=++seq;if(!q){close();return}
+const ql=q.toLowerCase(),nm=ql.split(',')[0].trim(),st=c=>c.n.toLowerCase().startsWith(nm)?0:1,
+loc=LOC.filter(c=>c.n.toLowerCase().includes(nm)).sort((a,b)=>st(a)-st(b)).slice(0,6);
+if(nm.length<2){render(loc,[],'');return}
+render(loc,[],'Searching online…');
+tmr=setTimeout(()=>{fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(nm)+'&count=10&language=en&format=json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(my!=seq)return;
+let rs=j.results||[];const rest=ql.split(',').slice(1).join(' ').trim();if(rest){const f=rs.filter(x=>[x.admin1,x.admin2,x.country,x.country_code].join(' ').toLowerCase().includes(rest));if(f.length)rs=f}
+const onl=rs.map(x=>({n:x.name,lbl:[x.name,x.admin1||x.country].filter(Boolean).join(', '),sub:[x.admin1,x.admin2&&x.admin2!=x.admin1?x.admin2:'',x.country].filter(Boolean).join(', '),la:+(+x.latitude).toFixed(4),lo:+(+x.longitude).toFixed(4),z:x.timezone||null}))
+.filter(x=>!loc.some(l=>l.n.toLowerCase()==x.n.toLowerCase()&&Math.abs(l.la-x.la)<.3&&Math.abs(l.lo-x.lo)<.3)).slice(0,8);
+render(loc,onl,onl.length||loc.length?'':'No matches found')}).catch(()=>{if(my!=seq)return;render(loc,[],'Online search unavailable (offline or blocked); showing built-in places only')})},300)}
+inp.addEventListener('input',find);
+inp.addEventListener('focus',()=>inp.select());
+inp.addEventListener('blur',close);
+inp.addEventListener('keydown',ev=>{const n=items.length;
+if(ev.key=='ArrowDown'||ev.key=='ArrowUp'){if(!n)return;ev.preventDefault();act=ev.key=='ArrowDown'?(act+1)%n:act<=0?n-1:act-1;hl()}
+else if(ev.key=='Enter'){if(act>=0&&!box.hidden){ev.preventDefault();pick(items[act])}}
+else if(ev.key=='Escape')close()});
+box.addEventListener('mousedown',ev=>{const d=ev.target.closest('[role=option]');if(d){ev.preventDefault();pick(items[+d.dataset.i])}});
+inp.addEventListener('change',()=>{const v=inp.value.trim().toLowerCase(),m=LOC.find(c=>c.n.toLowerCase()==v);if(m&&!(+$('la').value==m.la&&+$('lo').value==m.lo))pick(m)});
+$('tz').addEventListener('input',()=>{PZ=null;hint.textContent=''});
+['dt','tm','yr'].forEach(id=>{const el=$(id);['input','change'].forEach(t=>el.addEventListener(t,()=>setTimeout(rz,0)))});
+window.rzone=rz;window.plset=t=>{inp.value=!t||t=='Custom'?'':t;PZ=null;hint.textContent='';close()};
+$('dt').value=new Date().toISOString().slice(0,10);pick(LOC[0]);})();
 const COL={Su:'#ff8c00',Mo:'#6aa0e0',Ma:'#e0443a',Me:'#2fb36b',Ju:'#c8a400',Ve:'#d867b0',Sa:'#8a7fb0',Ra:'#8c8c8c',Ke:'#b5714f'};
 const SG=["Mesha","Vrishabha","Mithuna","Kataka","Simha","Kanya","Tula","Vrischika","Dhanus","Makara","Kumbha","Meena"];
 const NK=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
@@ -884,14 +928,14 @@ ${ri('Hidden enemies',{t:hv,f:fw(hd).concat(prot?[[-1,'Jupiter protects the 12th
 ${en}<h3>Health</h3><ul class="y">${ri('Vitality',vt,[[3,'Strong vitality'],[0,'Moderate vitality'],[-99,'Needs steady care']])}
 <li><b>Minor issues:</b>${ul(mi)}</li><li><b>Recurring issues:</b>${ul(rc)}</li><li><b>Major or long-term tendencies:</b>${ul(mj)}</li></ul>
 <p class="n">Genetics, environment and lifestyle matter far more than any chart. For any health concern, please see a doctor.</p></div>`),1)}
-function gen(){const dt=$('dt').value,tm=$('tm').value||'00:00';if(!dt){alert('Please enter a date');return}
+function gen(){if(window.rzone)window.rzone();const dt=$('dt').value,tm=$('tm').value||'00:00';if(!dt){alert('Please enter a date');return}
 const [y,mo,d]=dt.split('-').map(Number),[hh,mi]=tm.split(':').map(Number),lat=+$('la').value,lon=+$('lo').value,tz=+$('tz').value;
 if(isNaN(lat)||isNaN(lon)){alert('Enter latitude and longitude');return}
 const ut=hh+mi/60-tz,J=jd(y,mo,d,ut),{P,rt,asc}=calc(J,lat,lon),ord=['Su','Mo','Ma','Me','Ju','Ve','Sa','Ra','Ke'],
 full={Su:'Sun',Mo:'Moon',Ma:'Mars',Me:'Mercury',Ju:'Jupiter',Ve:'Venus',Sa:'Saturn',Ra:'Rahu',Ke:'Ketu'},
 sg=l=>Math.floor(l/30),rI=[],nI=[];
 for(const k of ord){const l=P[k],r=rt[k]?'℞':'';rI.push([k,sg(l),`<tspan fill="${COL[k]}">${k}${r} ${dm(l)}</tspan>`]);nI.push([k,nav(l),`<tspan fill="${COL[k]}">${k}${r}</tspan>`])}
-const nm=$('nm').value.trim()||'Chart',place=$('pl').selectedOptions[0].textContent,sub=`${dt} ${tm}`+($('pl').value=='c'?'':' · '+place);
+const nm=$('nm').value.trim()||'Chart',place=$('pl').value.trim(),sub=`${dt} ${tm}`+(place?' · '+place:'');
 const bm=BMS(P);let rows=`<tr style="background:rgba(164,71,27,.08)"><td style="color:var(--ac);font-weight:bold"><span>Ascendant (Lagna)</span> <span class="n">${dm(asc)}</span></td><td><span>${SG[sg(asc)]}</span> / <span>${SG[nav(asc)]}</span></td><td>${NK[Math.floor(asc/(360/27))]} ${Math.floor((asc%(360/27))/(360/108))+1}</td><td>Lagna lord: ${full[LORD[sg(asc)]]}</td><td></td></tr>`;for(const k of ord){const l=P[k],nk=Math.floor(l/(360/27)),pd=Math.floor((l%(360/27))/(360/108))+1;rows+=`<tr><td style="color:${COL[k]};font-weight:bold"><span>${full[k]}${rt[k]?' ℞':''}</span> <span class="n">${dm(l)}</span></td><td><span>${SG[sg(l)]}</span> / <span>${SG[nav(l)]}</span></td><td>${NK[nk]} ${pd}</td><td>${dig(k,l,P)}</td><td>${bmc(bm[k])}</td></tr>`}
 const ml=P.Mo,nk=Math.floor(ml/(360/27)),fr=(ml%(360/27))/(360/27),dl=nk%9,bal=(1-fr)*DY[dl];let dr='',st=J;
 for(let i=0;i<9;i++){const li=(dl+i)%9,yrs=i?DY[li]:bal,en=st+yrs*365.25,f=j=>new Date((j-2440587.5)*864e5).toISOString().slice(0,7),g=j=>new Date((j-2440587.5)*864e5).toISOString().slice(0,10),ag=j=>Math.max((j-J)/365.25,0).toFixed(1),run=NOW>=st&&NOW<en;
@@ -951,7 +995,7 @@ A.oninput=ev=>{if(ev.target&&ev.target.id=='asr'){SQ=ev.target.value;const g=$('
 if(A.addEventListener)A.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.g){d.open?OG.add(d.dataset.g):OG.delete(d.dataset.g)}},true);
 A.onchange=ev=>{const el=ev.target;if(el&&el.id=='ed_p'){const v=String(el.value||'').trim(),c=TN.find(z=>z[0]==v)||IN.find(z=>z[0]==v)||XP[v];if(c){$('ed_la').value=c[1];$('ed_lo').value=c[2];$('ed_tz').value=typeof c[3]=='number'?c[3]:5.5}}};
 A.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const D=b.dataset;
-if(D.i!=null){const e=L[+D.i];$('nm').value=e.n;$('dt').value=e.d;$('yr').value=e.d.slice(0,4);$('tm').value=e.t;const o=[...$('pl').options].find(x=>x.textContent==e.p);$('pl').value=o?o.value:'c';if($('pl').onchange)$('pl').onchange();$('la').value=e.la;$('lo').value=e.lo;$('tz').value=e.tz;gen();peek();vw();if($('out').scrollIntoView)$('out').scrollIntoView({behavior:'smooth'})}
+if(D.i!=null){const e=L[+D.i];$('nm').value=e.n;$('dt').value=e.d;$('yr').value=e.d.slice(0,4);$('tm').value=e.t;window.plset(e.p);$('la').value=e.la;$('lo').value=e.lo;$('tz').value=e.tz;gen();peek();vw();if($('out').scrollIntoView)$('out').scrollIntoView({behavior:'smooth'})}
 else if(D.e!=null){ED=+D.e;draw()}
 else if(D.c!=null){cmpPick(+D.c)}
 else if(D.a=='ecancel'){ED=-1;draw()}
@@ -960,11 +1004,11 @@ if(!d||isNaN(la)||isNaN(lo)||isNaN(tz)){alert('Please fill the date, latitude, l
 if(seed().some(z=>kk(z)==kk(o)))G.push(kk(o));
 const n=$('ed_n').value.trim();L[ED]={n,d,t:$('ed_t').value||'00:00',p:$('ed_p').value.trim()||'Custom',la,lo,tz,g:$('ed_g').value};G=G.filter(x=>x!=kk(L[ED]));ED=-1;sv();draw()}
 else if(D.x!=null){ED=-1;CP=-1;const e=L.splice(+D.x,1)[0];if(seed().some(z=>kk(z)==kk(e)))G.push(kk(e));sv();draw()}
-else if(D.a=='save'){if(!$('dt').value){alert('Enter a date first');return}L.push({n:$('nm').value.trim(),d:$('dt').value,t:$('tm').value||'00:00',p:$('pl').selectedOptions[0].textContent,la:+$('la').value,lo:+$('lo').value,tz:+$('tz').value,g:($('ags')&&$('ags').value)||'Common people'});OG.add(($('ags')&&$('ags').value)||'Common people');sv();draw()}
+else if(D.a=='save'){if(!$('dt').value){alert('Enter a date first');return}L.push({n:$('nm').value.trim(),d:$('dt').value,t:$('tm').value||'00:00',p:$('pl').value.trim()||'Custom',la:+$('la').value,lo:+$('lo').value,tz:+$('tz').value,g:($('ags')&&$('ags').value)||'Common people'});OG.add(($('ags')&&$('ags').value)||'Common people');sv();draw()}
 else if(D.a=='open'){GO.forEach(g=>OG.add(g));draw()}
 else if(D.a=='shut'){OG.clear();draw()}
 else if(D.a=='reset'){L=seed();G=[];ED=-1;CP=-1;sv();draw()}};
-function ld1(e){$('nm').value=e.n;$('dt').value=e.d;$('yr').value=e.d.slice(0,4);$('tm').value=e.t;const o=[...$('pl').options].find(x=>x.textContent==e.p);$('pl').value=o?o.value:'c';if($('pl').onchange)$('pl').onchange();$('la').value=e.la;$('lo').value=e.lo;$('tz').value=e.tz;gen();peek();vw();if($('out').scrollIntoView)$('out').scrollIntoView({behavior:'smooth'})}
+function ld1(e){$('nm').value=e.n;$('dt').value=e.d;$('yr').value=e.d.slice(0,4);$('tm').value=e.t;window.plset(e.p);$('la').value=e.la;$('lo').value=e.lo;$('tz').value=e.tz;gen();peek();vw();if($('out').scrollIntoView)$('out').scrollIntoView({behavior:'smooth'})}
 const Q=$('qry');
 if(Q){
 const QN={Su:'Sun',Mo:'Moon',Ma:'Mars',Me:'Mercury',Ju:'Jupiter',Ve:'Venus',Sa:'Saturn',Ra:'Rahu',Ke:'Ketu'},QP=Object.keys(QN),QAS={Ma:[4,7,8],Ju:[5,7,9],Sa:[3,7,10],Ra:[5,7,9],Ke:[5,7,9]},FC={},
