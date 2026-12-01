@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhavas: Houses, Significations and Significators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfcf8;--sf:#f3efe3;--ln:#e0d9c7;--tx:#1f2a2c;--mu:#5c6b68;--go:#9a6a12;--ro:#b3473b;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;margin:0;font-weight:700}
+header{padding:40px 20px 16px;max-width:1000px;margin:auto}
+h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--go);line-height:1.1}
+header p{color:var(--mu);max-width:64ch;margin:10px 0 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px 20px}
+.bar div{max-width:1000px;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar small{color:var(--mu);margin-right:4px}
+.bar a,.bar button{background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:3px 10px;font:inherit;font-size:.9rem;cursor:pointer;text-decoration:none}
+.bar a:hover,.bar button:hover,.bar button.on{border-color:var(--go);color:var(--go)}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+main{max-width:1000px;margin:auto;padding:10px 20px 60px}
+section{margin-top:34px;border-top:1px solid var(--ln);padding-top:20px}
+.hd{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.num{font:700 3.4rem/1 "Cormorant Garamond",Georgia,serif;color:var(--go)}
+h2{font-size:1.8rem}
+.en{color:var(--mu)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.tag{border:1px solid var(--ln);border-radius:20px;padding:1px 10px;font-size:.85rem;color:var(--mu)}
+.tag.d{border-color:var(--ro);color:var(--ro)}
+.facts{color:var(--mu);font-size:.95rem;margin:4px 0 12px}
+.facts b{color:var(--tx);font-weight:600}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;padding:12px 0;border-top:1px solid var(--ln);transition:opacity .2s}
+.row h3{margin:0;font-size:1.02rem}
+.row p{margin:2px 0 0;color:var(--mu);font-size:.93rem}
+.pills{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.p{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:1px 9px;font-size:.9rem}
+.p:first-child{border-color:var(--go)}
+.p.l{font-style:italic;color:var(--mu)}
+.p.hit{background:var(--go);color:#fff;border-color:var(--go)}
+body.f .row:not(.m){opacity:.25}
+.note{margin-top:40px;color:var(--mu);font-size:.92rem;border-top:1px solid var(--ln);padding-top:16px}
+
+.mth{max-width:1000px;margin:auto;padding:10px 20px 0}
+.mth h2{font-size:2rem;color:var(--go)}
+.mth>p{color:var(--mu);max-width:64ch}
+.mt{margin-top:28px;border-top:1px solid var(--ln);padding-top:18px}
+.mt h3{font:700 1.5rem "Cormorant Garamond",Georgia,serif;margin:0 0 4px}
+.mt h4{margin:20px 0 6px;font-size:1rem}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 12px;border:1px solid var(--ln);vertical-align:top}
+th{background:var(--sf)}
+.mt ol,.mt ul{padding-left:22px;margin:6px 0}
+.mt li{margin:7px 0}
+.mt li li{margin:3px 0;color:var(--mu);font-size:.94rem}
+.mt li b{color:var(--tx)}
+@media(max-width:640px){.row{grid-template-columns:1fr}.num{font-size:2.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>The Twelve Bhavas</h1>
+<p>Each house with what it signifies and who signifies it. The gold-edged pill is the primary significator; others follow in order of weight. Tap a planet below to light up every signification it governs.</p>
+</header>
+<div class="bar" aria-label="Navigation and planet filter">
+<div id="nav"><small>Jump to house</small></div>
+<div id="pl"><small>Planet filter</small></div>
+</div>
+<main id="m"></main>
+<div class="mth" id="methods"><h2>How to read a matter</h2><p>Step-by-step reading order for a topic: the house, its lord, then the karakas, with supporting factors, divisional charts and timing.</p><article class="mt" id="speech">
+<h3>Reading speech (2nd house)</h3>
+<p class="en">The karakas show the quality of speech, but not whether the chart supports it. Read all three layers.</p>
+<div class="tw"><table><tr><th>Layer</th><th>What it tells you</th></tr><tr><td>2nd house (sign, occupants, aspects)</td><td>The setting: the nature of speech and what influences it</td></tr><tr><td>2nd lord</td><td>How well that setting is delivered, and where the results show up</td></tr><tr><td>Mercury, Venus, Jupiter</td><td>The quality of speech</td></tr></table></div>
+<h4>Reading order</h4>
+<ol>
+<li><b>The 2nd house itself.</b> Sign on the 2nd and its nature.<ul><li>Planets in the house and aspects colour the speech. Mars is harsh, Saturn slow and sparing, Rahu exaggerates, Ketu is blunt or cryptic. Benefics soften it.</li></ul></li>
+<li><b>The 2nd lord.</b> Dignity, strength, house placement, conjunctions and aspects.<ul><li>A 2nd lord in a dusthana, combust or debilitated weakens speech. A strong one in a kendra or trikona supports it.</li></ul></li>
+<li><b>The three karakas.</b> For each: dignity, Shadbala, combustion, retrogression, house placement, Vargottama.<ul><li>Mercury: articulation, vocabulary, logic, wit. Check first, since combustion is common.</li><li>Venus: voice quality, sweetness, charm, singing.</li><li>Jupiter: substance, wisdom, truthfulness, credibility, ability to advise.</li></ul></li>
+<li><b>Supporting factors.</b><ul><li>3rd house and lord: courage to speak, writing, media.</li><li>Moon: emotional tone and fluency.</li><li>5th house: the intellect behind the words.</li><li>Lagna lord: overall strength of the native.</li></ul></li>
+<li><b>Navamsa (D9).</b> Check the 2nd lord, Mercury and Jupiter to see whether the Rasi promise matures or fades.</li>
+<li><b>Dasha timing.</b> Periods of the 2nd lord, Mercury, Venus and Jupiter show when speech-related results peak or problems appear.</li>
+</ol>
+<h4>Combining the readings</h4>
+<ul>
+<li>House and lord weak, karakas strong: good ability, but circumstances or family hinder it.</li>
+<li>House and lord strong, karakas weak: the setting is fine, but the quality of expression is lacking.</li>
+<li>All three strong: speech is a real asset.</li>
+<li>All three afflicted: clear speech difficulties.</li>
+</ul>
+</article><article class="mt" id="appearance">
+<h3>Reading appearance (1st house)</h3>
+<p class="en">The Lagna sets the base look and the planets modify it. Read three layers, then add factors for specific features.</p>
+<div class="tw"><table><tr><th>Layer</th><th>What it tells you</th></tr><tr><td>Lagna (sign, degree, occupants, aspects)</td><td>The basic physical type</td></tr><tr><td>Lagna lord</td><td>How that type is expressed and maintained</td></tr><tr><td>Venus, Moon, Sun</td><td>Beauty, face and charm, vitality and presence</td></tr></table></div>
+<h4>Reading order</h4>
+<ol>
+<li><b>The Lagna itself.</b> Rising sign, its element and its degree.<ul><li>Fire: athletic, sharp. Earth: sturdy, solid. Air: lean, tall. Water: softer, rounder.</li><li>Occupants and aspects: Mars adds muscle and marks, Saturn leanness, darker tone and an older look, Jupiter fullness, height and weight gain, Rahu an unusual or striking look, Ketu a thin, plain or ascetic one. Benefics soften and improve features.</li></ul></li>
+<li><b>The Lagna lord.</b> Dignity, house, conjunctions and aspects.<ul><li>Strong in a kendra or trikona: well-formed, healthy body. Weak, combust or in a dusthana: dull look and lower vitality.</li><li>Its sign and nature colour complexion and features.</li></ul></li>
+<li><b>The three karakas.</b> Dignity, Shadbala, combustion, house placement.<ul><li>Venus: beauty, grace, attractiveness, skin quality. The main karaka for good looks.</li><li>Moon: face, eyes, charm, softness, general appeal.</li><li>Sun: bone structure, vitality, presence, a glowing look.</li></ul></li>
+<li><b>Supporting factors for features.</b><ul><li>Mars: muscle, strength, sharpness.</li><li>Saturn: complexion, leanness, how the body ages.</li><li>Jupiter: height, fullness, weight.</li><li>Mercury: youthfulness, lively expression.</li><li>Moon sign: read as a second Lagna for face and temperament.</li></ul></li>
+<li><b>Navamsa (D9) and Drekkana (D3).</b> Check the Lagna lord, Venus and Moon to see whether the Rasi promise holds, and to refine finer features.</li>
+<li><b>Dasha timing.</b> Periods of the Lagna lord, Venus, Moon or Sun often bring visible change: weight gain or loss, a new style, a glow-up. Malefic periods can show stress in the body.</li>
+</ol>
+<h4>Combining the readings</h4>
+<ul>
+<li>Strong Lagna and lord, weak karakas: healthy, capable body but a plainer look.</li>
+<li>Strong Venus and Moon, weak Lagna lord: charming face but lower stamina.</li>
+<li>All three strong: attractive, vital, well built.</li>
+<li>All three afflicted: health issues that show in the body, or a rough, tired look.</li>
+</ul>
+<p class="en">Match each factor to the person's actual features, since Lagna, Moon sign and planetary influences blend. This is why lagna rectification often uses appearance as a clue.</p>
+</article></div>
+<main class="note">
+Sources: classical principles from Brihat Parashara Hora Shastra, Phaladeepika and Saravali, which differ in places (for example, the father may be read from the Sun or the 9th, and Mars or Venus may be read for a husband). A significator is a pointer, not a verdict. Judge each matter from the house, its lord, its occupants, aspects to it, the natural karaka, and the divisional chart and dasha in play. "Lord" means the ruler of that house in the chart being read.
+</main>
+<script>
+const P=["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"];
+const H=[
+{n:1,name:"Tanu Bhava",en:"Self and body",sign:"Aries",lord:"Mars",kind:["Kendra","Trikona","Dharma"],ka:["Sun"],r:[
+["Body and constitution","Build, frame, overall physical make-up",["Lagna lord","Sun","Moon"]],
+["Health and vitality","Strength to resist illness, recovery",["Sun","Lagna lord","Mars"]],
+["Personality and character","Temperament, self-image, how one is seen",["Lagna lord","Moon","Sun"]],
+["Appearance and complexion","Looks, skin tone, bearing",["Lagna lord","Venus","Moon"]],
+["Head and brain","Skull, mind-body command centre",["Mars","Sun","Mercury"]],
+["Identity, fame and life path","Direction and name earned across life",["Sun","Lagna lord","Jupiter"]],
+["Birth circumstances and early life","Conditions at birth, start of life",["Lagna lord","Moon","Sun"]]]},
+{n:2,name:"Dhana Bhava",en:"Wealth and family",sign:"Taurus",lord:"Venus",kind:["Panapara","Artha","Maraka"],ka:["Jupiter"],r:[
+["Accumulated wealth","Savings, assets held, bank balance",["Jupiter","2nd lord","Venus"]],
+["Family (kutumba)","Birth family, family values and lineage",["Jupiter","2nd lord","Moon"]],
+["Speech and voice","What and how one speaks, persuasiveness",["Mercury","Venus","Jupiter"]],
+["Face, mouth, teeth, right eye","Facial features and the right eye",["Venus","Sun","2nd lord"]],
+["Food and eating habits","Diet, taste, relationship with food",["Venus","Moon","2nd lord"]],
+["Early education","Learning in childhood, foundations of knowledge",["Mercury","Jupiter","2nd lord"]],
+["Maraka (death-inflicting) power","Dasha periods that can threaten life, with the 7th",["2nd lord","7th lord","Saturn"]]]},
+{n:3,name:"Sahaja Bhava",en:"Courage and siblings",sign:"Gemini",lord:"Mercury",kind:["Apoklima","Upachaya","Kama"],ka:["Mars"],r:[
+["Younger siblings","Their number, bond and wellbeing",["Mars","3rd lord","Mercury"]],
+["Courage and valour","Nerve, boldness, willingness to act",["Mars","Sun","3rd lord"]],
+["Effort and initiative","Self-made drive, risk taking",["Mars","3rd lord","Saturn"]],
+["Communication, writing and media","Messages, publishing, content, sales talk",["Mercury","3rd lord","Moon"]],
+["Short journeys","Local and brief travel, errands",["Mercury","Moon","3rd lord"]],
+["Hands, arms, shoulders, ears","Limbs and hearing",["Mars","Mercury","3rd lord"]],
+["Skills, music and performing arts","Craft, dexterity, creative hobbies",["Venus","Mercury","3rd lord"]]]},
+{n:4,name:"Sukha Bhava",en:"Home and happiness",sign:"Cancer",lord:"Moon",kind:["Kendra","Moksha"],ka:["Moon","Mercury","Venus","Mars"],r:[
+["Mother","Her health, care and influence",["Moon","4th lord","Venus"]],
+["Home and residence","Dwelling, domestic peace, sense of belonging",["4th lord","Moon","Mars"]],
+["Land and fixed property","Real estate, agricultural land, construction",["Mars","Saturn","4th lord"]],
+["Vehicles and comforts","Cars, luxuries, domestic ease",["Venus","4th lord","Moon"]],
+["Formal education","Schooling, degrees, classroom learning",["Mercury","Jupiter","4th lord"]],
+["Peace of mind and happiness","Emotional security, inner contentment",["Moon","4th lord","Jupiter"]],
+["Heart and chest","Physical heart, lungs, emotional core",["Moon","Sun","4th lord"]],
+["Homeland and ancestral roots","Birthplace, native soil, deep memory",["Moon","4th lord","Saturn"]]]},
+{n:5,name:"Putra Bhava",en:"Children and intellect",sign:"Leo",lord:"Sun",kind:["Trikona","Panapara","Dharma"],ka:["Jupiter"],r:[
+["Children","Conception, progeny, their fortunes",["Jupiter","5th lord","Moon"]],
+["Intelligence (buddhi)","Reasoning, judgement, creative mind",["Jupiter","Mercury","5th lord"]],
+["Purva punya (past merit)","Stored karmic credit that shapes fortune",["Jupiter","Sun","5th lord"]],
+["Mantra, devotion and spiritual practice","Upasana, initiation, faith in practice",["Jupiter","Sun","Ketu"]],
+["Romance and love affairs","Courtship before marriage, attraction",["Venus","5th lord","Moon"]],
+["Speculation and sudden gains","Markets, lotteries, calculated risk",["Jupiter","Mercury","5th lord"]],
+["Higher and advisory knowledge","Mentorship, counsel, scholarship",["Jupiter","Mercury","Sun"]],
+["Authority and ministerial position","Advisory role near power",["Sun","5th lord","Jupiter"]],
+["Stomach and upper abdomen","Digestive fire",["Sun","5th lord","Jupiter"]]]},
+{n:6,name:"Ari Bhava",en:"Enemies, debt and illness",sign:"Virgo",lord:"Mercury",kind:["Dusthana","Apoklima","Upachaya","Artha"],ka:["Mars","Saturn"],r:[
+["Enemies and opposition","Rivals, competitors, hostility",["Mars","Saturn","6th lord"]],
+["Disease and ailments","Acute (Mars) and chronic (Saturn) illness",["Saturn","Mars","6th lord"]],
+["Debts and loans","Borrowing, EMIs, obligations",["Saturn","Mars","Mercury"]],
+["Service and employment","Job, subordinates, daily work",["Saturn","Mercury","6th lord"]],
+["Litigation and disputes","Court matters, conflicts, quarrels",["Mars","Mercury","6th lord"]],
+["Maternal uncle and aunt","Mother's siblings",["Mercury","6th lord","Moon"]],
+["Pets and small animals","Domestic animals, minor creatures",["Mercury","Moon","6th lord"]],
+["Digestion and intestines","Gut health, daily routine and hygiene",["Mercury","Mars","6th lord"]]]},
+{n:7,name:"Kalatra Bhava",en:"Marriage and partnership",sign:"Libra",lord:"Venus",kind:["Kendra","Maraka","Kama"],ka:["Venus","Jupiter"],r:[
+["Spouse","Venus for a man's wife, Jupiter for a woman's husband",["Venus","Jupiter","7th lord"]],
+["Marriage and its stability","Union, timing, harmony",["7th lord","Venus","Jupiter"]],
+["Business partnerships","Joint ventures, contracts, alliances",["Mercury","7th lord","Venus"]],
+["Sexual life and intimacy","Desire, physical bond, fertility of union",["Venus","Mars","7th lord"]],
+["Public dealings and clients","Open enemies, customers, negotiation",["Mercury","7th lord","Saturn"]],
+["Foreign and trade travel","Journeys for business or partnership",["Mercury","Moon","7th lord"]],
+["Reproductive organs","Genitals, urinary tract",["Venus","Mars","7th lord"]],
+["Maraka power","Death-inflicting dashas, with the 2nd",["7th lord","2nd lord","Saturn"]]]},
+{n:8,name:"Ayu Bhava",en:"Longevity and transformation",sign:"Scorpio",lord:"Mars",kind:["Dusthana","Panapara","Moksha"],ka:["Saturn"],r:[
+["Longevity","Span of life, together with the 1st and 3rd lords",["Saturn","8th lord","Lagna lord"]],
+["Sudden events and obstacles","Upheavals, accidents, hidden turns",["Rahu","Saturn","8th lord"]],
+["Inheritance, insurance and in-law wealth","Unearned money, legacies, spouse's assets",["8th lord","Saturn","Jupiter"]],
+["Occult, research and the hidden","Mysteries, investigation, deep study",["Ketu","Rahu","Saturn"]],
+["Manner and cause of death","Quality and type of ending",["Saturn","Mars","8th lord"]],
+["Chronic disease and surgery","Prolonged illness, operations, injury",["Mars","Saturn","8th lord"]],
+["Mangalya (marital longevity)","Wife's lifespan and marital continuity",["8th lord","Venus","Jupiter"]],
+["Transformation and rebirth","Forced change, crisis that rebuilds",["Saturn","Ketu","Mars"]]]},
+{n:9,name:"Dharma Bhava",en:"Fortune and purpose",sign:"Sagittarius",lord:"Jupiter",kind:["Trikona","Apoklima","Dharma"],ka:["Jupiter","Sun"],r:[
+["Fortune and luck","Grace, timing, help from unseen sources",["Jupiter","9th lord","Sun"]],
+["Father","Father's welfare and influence",["Sun","9th lord","Jupiter"]],
+["Dharma, religion and ethics","Conscience, tradition, righteous conduct",["Jupiter","9th lord","Sun"]],
+["Guru and teachers","Mentors, spiritual guidance, initiation",["Jupiter","9th lord","Ketu"]],
+["Higher education and philosophy","University, research degrees, worldview",["Jupiter","9th lord","Mercury"]],
+["Long journeys and foreign travel","Distant lands, overseas study",["Jupiter","Rahu","Moon"]],
+["Pilgrimage and religious merit","Sacred travel, charity of the spirit",["Jupiter","Ketu","9th lord"]],
+["Grandchildren","Children of one's children",["Jupiter","9th lord","5th lord"]],
+["Thighs and hips","Upper legs",["Jupiter","9th lord","Sun"]]]},
+{n:10,name:"Karma Bhava",en:"Career and status",sign:"Capricorn",lord:"Saturn",kind:["Kendra","Upachaya","Artha"],ka:["Sun","Mercury","Jupiter","Saturn"],r:[
+["Profession and vocation","Field of work, with Sun, Mercury, Jupiter, Saturn as the four karakas",["10th lord","Saturn","Sun"]],
+["Status and authority","Rank, command, standing at work",["Sun","Saturn","10th lord"]],
+["Government and public recognition","State favour, institutions, fame",["Sun","Jupiter","10th lord"]],
+["Action and karma","What one actually does and its fruit",["Saturn","10th lord","Mars"]],
+["Honour and reputation","Respect earned through deeds",["Sun","Jupiter","10th lord"]],
+["Business acumen and trade","Commercial skill, management",["Mercury","10th lord","Saturn"]],
+["Father (alternate reading)","Seen from the 10th in some schools",["Sun","10th lord","Saturn"]],
+["Knees and joints","Mobility and structural support",["Saturn","Mars","10th lord"]]]},
+{n:11,name:"Labha Bhava",en:"Gains and fulfilment",sign:"Aquarius",lord:"Saturn",kind:["Panapara","Upachaya","Kama"],ka:["Jupiter"],r:[
+["Income and gains","Earnings, profits, steady inflow",["Jupiter","11th lord","Saturn"]],
+["Elder siblings","Their welfare and support",["Jupiter","Mars","11th lord"]],
+["Fulfilment of desires","Wishes realised, goals achieved",["Jupiter","11th lord","Venus"]],
+["Friends and social network","Peer groups, allies, communities",["Mercury","Saturn","11th lord"]],
+["Large groups and associations","Organisations, crowds, collective effort",["Saturn","Rahu","11th lord"]],
+["Recurring and long-term income","Reliable returns built over time",["Saturn","Jupiter","11th lord"]],
+["Left ear, calves and ankles","Lower legs and hearing on the left",["Saturn","Mercury","11th lord"]]]},
+{n:12,name:"Vyaya Bhava",en:"Loss and liberation",sign:"Pisces",lord:"Jupiter",kind:["Dusthana","Apoklima","Moksha"],ka:["Saturn","Ketu"],r:[
+["Expenses and losses","Spending, leakage, what leaves",["Saturn","12th lord","Ketu"]],
+["Moksha and liberation","Detachment, release from rebirth",["Ketu","Jupiter","Saturn"]],
+["Foreign lands and settlement abroad","Living far from birthplace",["Rahu","Saturn","Moon"]],
+["Sleep and bed pleasures","Rest quality, private comforts",["Venus","Moon","12th lord"]],
+["Isolation, hospitals and prisons","Confinement, retreat, institutions",["Saturn","Rahu","Mars"]],
+["Charity and spiritual retreat","Giving, ashram life, renunciation",["Jupiter","Ketu","12th lord"]],
+["Hidden enemies and secret affairs","Covert opposition and concealed matters",["Rahu","Saturn","12th lord"]],
+["Feet and left eye","Lower limbs and the left eye",["Saturn","Moon","12th lord"]]]}
+];
+const m=document.getElementById("m"),nav=document.getElementById("nav"),pl=document.getElementById("pl");
+const pill=(t)=>{const s=document.createElement("span");s.className="p"+(/lord/.test(t)?" l":"");s.textContent=t;s.dataset.t=t;return s};
+H.forEach(h=>{
+ const a=document.createElement("a");a.href="#h"+h.n;a.textContent=h.n;a.setAttribute("aria-label","House "+h.n);nav.append(a);
+ const s=document.createElement("section");s.id="h"+h.n;
+ const tags=h.kind.map(k=>`<span class="tag${k=="Dusthana"?" d":""}">${k}</span>`).join("");
+ s.innerHTML=`<div class="hd"><span class="num">${h.n}</span><h2>${h.name}</h2><span class="en">${h.en}</span></div>
+ <div class="meta">${tags}</div>
+ <p class="facts">Natural sign: <b>${h.sign}</b> (ruled by ${h.lord}). Natural karaka of the house: <b>${h.ka.join(", ")}</b>.</p>`;
+ h.r.forEach(r=>{
+  const d=document.createElement("div");d.className="row";
+  d.innerHTML=`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`;
+  const w=document.createElement("div");w.className="pills";r[2].forEach(t=>w.append(pill(t)));
+  d.append(w);s.append(d);
+ });
+ m.append(s);
+});
+nav.insertAdjacentHTML("beforeend",'<a href="#methods">Reading methods</a>');
+let cur=null;
+P.forEach(p=>{
+ const b=document.createElement("button");b.textContent=p;b.setAttribute("aria-pressed","false");
+ b.onclick=()=>{
+  cur=cur===p?null:p;
+  pl.querySelectorAll("button").forEach(x=>{const o=x.textContent===cur;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o)});
+  document.body.classList.toggle("f",!!cur);
+  document.querySelectorAll(".row").forEach(r=>{
+   let hit=false;
+   r.querySelectorAll(".p").forEach(q=>{const o=q.dataset.t===cur;q.classList.toggle("hit",o);if(o)hit=true});
+   r.classList.toggle("m",hit);
+  });
+ };
+ pl.append(b);
+});
+</script>
+</body>
+</html>

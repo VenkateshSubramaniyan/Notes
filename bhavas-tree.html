@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhava Tree: Uyir and Jada Significations</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfcf8;--sf:#f3efe3;--ln:#cfc6ae;--tx:#1f2a2c;--mu:#5c6b68;--go:#9a6a12;--uy:#2f6b4f;--ja:#7a5a2c;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}
+header{max-width:980px;margin:auto;padding:36px 20px 10px}
+h1{font:700 clamp(2rem,5vw,3rem)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--go);margin:0}
+header p{color:var(--mu);max-width:66ch;margin:10px 0 0}
+header .back-link{display:inline-block;margin-top:10px;color:var(--go);font-weight:600;text-decoration:none}
+header .back-link:hover{text-decoration:underline}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px 20px}
+.bar div{max-width:980px;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar small{color:var(--mu);margin-right:4px}
+button{background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:3px 10px;font:inherit;font-size:.9rem;cursor:pointer}
+button:hover,button.on{border-color:var(--go);color:var(--go)}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+main{max-width:980px;margin:auto;padding:12px 20px 50px}
+.key{display:flex;gap:18px;flex-wrap:wrap;color:var(--mu);font-size:.92rem;margin:6px 0 14px}
+.key b.u{color:var(--uy)}.key b.j{color:var(--ja)}
+details{margin:0}
+summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:6px 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";width:1.1em;color:var(--go);font-weight:700;flex:none}
+details[open]>summary::before{content:"\2212"}
+.root>summary{font-size:1.05rem}
+.h>summary{font:700 1.45rem "Cormorant Garamond",Georgia,serif;border-top:1px solid var(--ln);padding-top:12px}
+.h>summary .n{color:var(--go)}
+.h>summary .en{font:400 .95rem "Source Sans 3",sans-serif;color:var(--mu)}
+.facts{margin:0 0 6px 1.5em;color:var(--mu);font-size:.92rem}
+.facts b{color:var(--tx);font-weight:600}
+.tag{border:1px solid var(--ln);border-radius:20px;padding:0 8px;font-size:.8rem;color:var(--mu);margin-right:4px}
+.tree{list-style:none;margin:0 0 6px 8px;padding:0 0 0 18px;border-left:1px solid var(--ln)}
+.tree>li{position:relative;padding:0}
+.tree>li::before{content:"";position:absolute;left:-18px;top:17px;width:14px;border-top:1px solid var(--ln)}
+.br>summary{font-weight:600}
+.br.u>summary{color:var(--uy)}.br.j>summary{color:var(--ja)}
+.br>summary small{font-weight:400;color:var(--mu)}
+.leaf{padding:5px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;transition:opacity .2s}
+.leaf span.t{font-size:.97rem}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.p{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:0 8px;font-size:.88rem}
+.p:first-child{border-color:var(--go)}
+.p.l{font-style:italic;color:var(--mu)}
+.p.hit{background:var(--go);border-color:var(--go);color:#fff}
+body.f .leaf:not(.m){opacity:.25}
+.note{margin-top:34px;border-top:1px solid var(--ln);padding-top:14px;color:var(--mu);font-size:.92rem}
+@media(max-width:640px){.leaf{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Bhava Tree</h1>
+<p>All twelve houses, each split into Uyir (living: people and beings) and Jada (non-living: objects, body, matters). Every item lists its planet significators, the gold-edged pill being the primary one.</p>
+<a class="back-link" href="./home.html" aria-label="Back to Vedic Astrology Library home">← Home</a>
+</header>
+<div class="bar">
+<div><small>View</small><button id="ex">Expand all</button><button id="co">Collapse all</button></div>
+<div id="pl"><small>Planet karakatva</small></div>
+</div>
+<main>
+<div class="key"><span><b class="u">Uyir</b>: relatives, people, living beings</span><span><b class="j">Jada</b>: wealth, body parts, objects, matters, states</span><span><i>Italic</i> pills are the house lords to check in the chart</span></div>
+<details class="root" open><summary><b>The 12 Bhavas</b></summary>
+<ul class="tree" id="t"></ul>
+</details>
+<p class="note">The uyir and jada grouping is an interpretive sorting of the standard significations, not a fixed classical table. Significators follow BPHS, Phaladeepika and Saravali and vary slightly between schools. Items such as father, husband or wife can be read from different planets and houses depending on the tradition.</p>
+</main>
+<script>
+const P=["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"];
+// each item: "Signification|Planet,Planet,Planet"
+const H=[
+{n:1,nm:"Tanu Bhava",en:"Self and body",sg:"Aries (Mars)",k:["Dharma","Kendra","Trikona"],ka:"Sun",
+ u:["The native, the self|Lagna lord,Sun,Moon"],
+ j:["Body and constitution|Lagna lord,Sun,Moon","Health and vitality|Sun,Lagna lord,Mars","Personality and character|Lagna lord,Moon,Sun","Appearance and complexion|Lagna lord,Venus,Moon","Head and brain|Mars,Sun,Mercury","Identity, fame and life path|Sun,Lagna lord,Jupiter","Birth circumstances and early life|Lagna lord,Moon,Sun"]},
+{n:2,nm:"Dhana Bhava",en:"Wealth and family",sg:"Taurus (Venus)",k:["Artha","Panapara","Maraka"],ka:"Jupiter",
+ u:["Family (kutumba)|Jupiter,2nd lord,Moon"],
+ j:["Accumulated wealth|Jupiter,2nd lord,Venus","Speech and voice|Mercury,Venus,Jupiter","Face, mouth, teeth, right eye|Venus,Sun,2nd lord","Food and eating habits|Venus,Moon,2nd lord","Early education|Mercury,Jupiter,2nd lord","Maraka power (with the 7th)|2nd lord,7th lord,Saturn"]},
+{n:3,nm:"Sahaja Bhava",en:"Courage and siblings",sg:"Gemini (Mercury)",k:["Kama","Upachaya","Apoklima"],ka:"Mars",
+ u:["Younger siblings|Mars,3rd lord,Mercury"],
+ j:["Courage and valour|Mars,Sun,3rd lord","Effort and initiative|Mars,3rd lord,Saturn","Communication, writing, media|Mercury,3rd lord,Moon","Short journeys|Mercury,Moon,3rd lord","Hands, arms, shoulders, ears|Mars,Mercury,3rd lord","Skills, music, performing arts|Venus,Mercury,3rd lord"]},
+{n:4,nm:"Sukha Bhava",en:"Home and happiness",sg:"Cancer (Moon)",k:["Moksha","Kendra"],ka:"Moon, Mercury, Venus, Mars",
+ u:["Mother|Moon,4th lord,Venus"],
+ j:["Home and residence|4th lord,Moon,Mars","Land and fixed property|Mars,Saturn,4th lord","Vehicles and comforts|Venus,4th lord,Moon","Formal education|Mercury,Jupiter,4th lord","Peace of mind and happiness|Moon,4th lord,Jupiter","Heart and chest|Moon,Sun,4th lord","Homeland and ancestral roots|Moon,4th lord,Saturn"]},
+{n:5,nm:"Putra Bhava",en:"Children and intellect",sg:"Leo (Sun)",k:["Dharma","Trikona","Panapara"],ka:"Jupiter",
+ u:["Children|Jupiter,5th lord,Moon","Lover, romantic partner|Venus,5th lord,Moon"],
+ j:["Intelligence (buddhi)|Jupiter,Mercury,5th lord","Purva punya (past merit)|Jupiter,Sun,5th lord","Mantra, devotion, spiritual practice|Jupiter,Sun,Ketu","Speculation and sudden gains|Jupiter,Mercury,5th lord","Higher and advisory knowledge|Jupiter,Mercury,Sun","Authority and ministerial position|Sun,5th lord,Jupiter","Stomach and upper abdomen|Sun,5th lord,Jupiter"]},
+{n:6,nm:"Ari Bhava",en:"Enemies, debt and illness",sg:"Virgo (Mercury)",k:["Artha","Dusthana","Upachaya"],ka:"Mars, Saturn",
+ u:["Enemies and opposition|Mars,Saturn,6th lord","Maternal uncle and aunt|Mercury,6th lord,Moon","Pets and small animals|Mercury,Moon,6th lord"],
+ j:["Disease and ailments|Saturn,Mars,6th lord","Debts and loans|Saturn,Mars,Mercury","Service and employment|Saturn,Mercury,6th lord","Litigation and disputes|Mars,Mercury,6th lord","Digestion and intestines|Mercury,Mars,6th lord"]},
+{n:7,nm:"Kalatra Bhava",en:"Marriage and partnership",sg:"Libra (Venus)",k:["Kama","Kendra","Maraka"],ka:"Venus, Jupiter",
+ u:["Spouse (Venus for man, Jupiter for woman)|Venus,Jupiter,7th lord","Business partners|Mercury,7th lord,Venus","Public, clients, open enemies|Mercury,7th lord,Saturn"],
+ j:["Marriage and its stability|7th lord,Venus,Jupiter","Sexual life and intimacy|Venus,Mars,7th lord","Foreign and trade travel|Mercury,Moon,7th lord","Reproductive organs|Venus,Mars,7th lord","Maraka power (with the 2nd)|7th lord,2nd lord,Saturn"]},
+{n:8,nm:"Ayu Bhava",en:"Longevity and transformation",sg:"Scorpio (Mars)",k:["Moksha","Dusthana","Panapara"],ka:"Saturn",
+ u:["Spouse's longevity (mangalya)|8th lord,Venus,Jupiter"],
+ j:["Longevity|Saturn,8th lord,Lagna lord","Sudden events and obstacles|Rahu,Saturn,8th lord","Inheritance, insurance, in-law wealth|8th lord,Saturn,Jupiter","Occult, research, the hidden|Ketu,Rahu,Saturn","Manner and cause of death|Saturn,Mars,8th lord","Chronic disease and surgery|Mars,Saturn,8th lord","Transformation and rebirth|Saturn,Ketu,Mars"]},
+{n:9,nm:"Dharma Bhava",en:"Fortune and purpose",sg:"Sagittarius (Jupiter)",k:["Dharma","Trikona","Apoklima"],ka:"Jupiter, Sun",
+ u:["Father|Sun,9th lord,Jupiter","Guru and teachers|Jupiter,9th lord,Ketu","Grandchildren|Jupiter,9th lord,5th lord"],
+ j:["Fortune and luck|Jupiter,9th lord,Sun","Dharma, religion, ethics|Jupiter,9th lord,Sun","Higher education and philosophy|Jupiter,9th lord,Mercury","Long journeys and foreign travel|Jupiter,Rahu,Moon","Pilgrimage and religious merit|Jupiter,Ketu,9th lord","Thighs and hips|Jupiter,9th lord,Sun"]},
+{n:10,nm:"Karma Bhava",en:"Career and status",sg:"Capricorn (Saturn)",k:["Artha","Kendra","Upachaya"],ka:"Sun, Mercury, Jupiter, Saturn",
+ u:["Father (alternate reading)|Sun,10th lord,Saturn"],
+ j:["Profession and vocation|10th lord,Saturn,Sun","Status and authority|Sun,Saturn,10th lord","Government and public recognition|Sun,Jupiter,10th lord","Action and karma|Saturn,10th lord,Mars","Honour and reputation|Sun,Jupiter,10th lord","Business acumen and trade|Mercury,10th lord,Saturn","Knees and joints|Saturn,Mars,10th lord"]},
+{n:11,nm:"Labha Bhava",en:"Gains and fulfilment",sg:"Aquarius (Saturn)",k:["Kama","Upachaya","Panapara"],ka:"Jupiter",
+ u:["Elder siblings|Jupiter,Mars,11th lord","Friends and social network|Mercury,Saturn,11th lord","Large groups and associations|Saturn,Rahu,11th lord"],
+ j:["Income and gains|Jupiter,11th lord,Saturn","Fulfilment of desires|Jupiter,11th lord,Venus","Recurring and long-term income|Saturn,Jupiter,11th lord","Left ear, calves, ankles|Saturn,Mercury,11th lord"]},
+{n:12,nm:"Vyaya Bhava",en:"Loss and liberation",sg:"Pisces (Jupiter)",k:["Moksha","Dusthana","Apoklima"],ka:"Saturn, Ketu",
+ u:["Hidden enemies|Rahu,Saturn,12th lord"],
+ j:["Expenses and losses|Saturn,12th lord,Ketu","Moksha and liberation|Ketu,Jupiter,Saturn","Foreign lands and settlement abroad|Rahu,Saturn,Moon","Sleep and bed pleasures|Venus,Moon,12th lord","Isolation, hospitals, prisons|Saturn,Rahu,Mars","Charity and spiritual retreat|Jupiter,Ketu,12th lord","Secret affairs|Rahu,Saturn,12th lord","Feet and left eye|Saturn,Moon,12th lord"]}
+];
+const T=document.getElementById("t");
+const leaf=s=>{const[a,b]=s.split("|");return `<div class="leaf"><span class="t">${a}</span><span class="pills">${b.split(",").map(x=>`<span class="p${/lord/.test(x)?" l":""}" data-t="${x}">${x}</span>`).join("")}</span></div>`};
+const branch=(cls,label,sub,arr)=>`<li><details class="br ${cls}" open><summary>${label} <small>${sub} (${arr.length})</small></summary><ul class="tree">${arr.map(i=>`<li>${leaf(i)}</li>`).join("")}</ul></details></li>`;
+H.forEach(h=>{
+ const li=document.createElement("li");
+ li.innerHTML=`<details class="h" id="h${h.n}"><summary><span class="n">${h.n}</span><span>${h.nm}</span><span class="en">${h.en}</span></summary>
+ <p class="facts">${h.k.map(k=>`<span class="tag">${k}</span>`).join("")} Natural sign: <b>${h.sg}</b>. House karaka: <b>${h.ka}</b>.</p>
+ <ul class="tree">${branch("u","Uyir","living",h.u)}${branch("j","Jada","non-living",h.j)}</ul></details>`;
+ T.append(li);
+});
+const all=o=>document.querySelectorAll("details").forEach(d=>d.open=o);
+document.getElementById("ex").onclick=()=>all(true);
+document.getElementById("co").onclick=()=>{all(false);document.querySelector(".root").open=true};
+const pl=document.getElementById("pl");let cur=null;
+P.forEach(p=>{
+ const b=document.createElement("button");b.textContent=p;b.setAttribute("aria-pressed","false");
+ b.onclick=()=>{
+  cur=cur===p?null:p;
+  pl.querySelectorAll("button").forEach(x=>{const o=x.textContent===cur;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o)});
+  document.body.classList.toggle("f",!!cur);
+  if(cur)all(true);
+  document.querySelectorAll(".leaf").forEach(r=>{
+   let hit=false;
+   r.querySelectorAll(".p").forEach(q=>{const o=q.dataset.t===cur;q.classList.toggle("hit",o);if(o)hit=true});
+   r.classList.toggle("m",hit);
+  });
+ };
+ pl.append(b);
+});
+</script>
+</body>
+</html>
