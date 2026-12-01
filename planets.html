@@ -172,13 +172,13 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
 
 
 /* Repeating-group mode: each sign is coloured by its active group */
-.pattern-group-odd{background:#e7efff!important}
-.pattern-group-even{background:#fce7f2!important}
-.pattern-group-movable{background:#fff0d8!important}
-.pattern-group-fixed{background:#e4f4e8!important}
-.pattern-group-dual{background:#eee8ff!important}
+.pattern-group-odd{background:#ffffff!important}
+.pattern-group-even{background:#eaf6ec!important}
+.pattern-group-movable{background:#fff0e5!important}
+.pattern-group-fixed{background:#eaf5ec!important}
+.pattern-group-dual{background:#edf2fc!important}
 .pattern-group-fire{background:#ffe4df!important}
-.pattern-group-earth{background:#efe0cd!important}
+.pattern-group-earth{background:#ffffff!important}
 .pattern-group-air{background:#dfebff!important}
 .pattern-group-water{background:#d8f2f1!important}
 #patternGroupLegend{display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px 4px}
@@ -203,7 +203,18 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
 .pattern-matrix{min-width:1180px!important;font-size:12px}
 .pattern-matrix th{position:sticky;top:0;z-index:1}
 .pattern-matrix td:first-child{font-weight:750;color:#173b65}
+
 .pattern-matrix td{padding:8px 9px}
+.master-zodiac-wrap{max-height:72vh;overflow:auto}
+.master-zodiac-table{min-width:2200px!important;font-size:12px}
+.master-zodiac-table th,.master-zodiac-table td{white-space:normal;vertical-align:top;min-width:92px;max-width:170px}
+.master-zodiac-table th:first-child,.master-zodiac-table td:first-child{position:sticky;left:0;z-index:3;min-width:105px;background:#f1f5fb}
+.master-zodiac-table thead th{position:sticky;top:0;z-index:4}
+.master-zodiac-table thead tr.master-group-row th{top:0;background:#e8eef8;text-align:center;font-weight:800}
+.master-zodiac-table thead tr:nth-child(2) th{top:34px;background:#f3f6fb}
+.master-zodiac-table thead tr.master-group-row th:first-child{left:0;z-index:6}
+.master-zodiac-table .master-profile{min-width:260px;max-width:300px;line-height:1.45}
+
 .pattern-group-seven-sun{background:#fff0c9!important}.pattern-group-seven-moon{background:#e8f2ff!important}
 .pattern-group-seven-mars{background:#ffe3df!important}.pattern-group-seven-mercury{background:#e2f4e8!important}
 .pattern-group-seven-jupiter{background:#eee5ff!important}.pattern-group-seven-venus{background:#fce7f2!important}
@@ -231,6 +242,66 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
 .merged-classification-chart.view-fertility .cell.no-pattern-fertility-semi{background:#fff0cf!important}
 .merged-classification-chart.view-fertility .cell.no-pattern-fertility-barren{background:#f9e1e5!important}
 
+
+/* Master view: all classifications remain inside the 12 fixed South Indian Rasi tiles */
+.merged-classification-chart.view-master{min-height:760px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+.view-master .cell{padding:5px!important;overflow:hidden}
+.view-master .class-cell{gap:2px!important}
+.view-master .class-cell>b{font-size:13px!important;margin-bottom:3px}
+.view-master .detail{display:grid!important;grid-template-columns:62px minmax(0,1fr);gap:3px!important;align-items:start;padding:1px 0!important;border-bottom:1px solid rgba(40,50,70,.10)}
+.view-master .detail i{font-size:8px!important;line-height:1.2;font-style:normal;opacity:.75}
+.view-master .detail strong{font-size:8px!important;line-height:1.2;overflow-wrap:anywhere}
+.view-master .detail:last-child{border-bottom:0}
+.view-master .center{padding:8px!important}
+.view-master .center b{font-size:14px!important}
+.view-master .center .meta{font-size:10px!important}
+@media(max-width:900px){
+  .merged-classification-chart.view-master{min-height:640px}
+  .view-master .detail{grid-template-columns:54px minmax(0,1fr)}
+  .view-master .detail i,.view-master .detail strong{font-size:7px!important}
+}
+
+ 
+/* Master chart layout options */
+.merged-classification-chart.view-master{min-height:650px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+.view-master .cell{padding:4px!important;overflow:hidden}
+.view-master .class-cell{display:grid!important;grid-template-columns:1fr 1fr;gap:2px 7px!important;align-content:start}
+.view-master .class-cell>b{grid-column:1/-1;font-size:13px!important;margin-bottom:2px}
+.view-master .detail{display:grid!important;grid-template-columns:42px minmax(0,1fr);gap:2px!important;align-items:start;padding:1px 0!important;border-bottom:1px solid rgba(40,50,70,.10)}
+.view-master .detail i{font-size:7px!important;line-height:1.15;font-style:normal;opacity:.75}
+.view-master .detail strong{font-size:7px!important;line-height:1.15;overflow-wrap:anywhere}
+.view-master .center{padding:8px!important}
+.master-split-view{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.master-split-panel{min-width:0}
+.master-split-panel h3{font-size:14px;margin:0 0 8px}
+.master-half-chart{min-height:540px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+.master-half-chart .cell{padding:5px!important;overflow:hidden}
+.master-half-chart .class-cell{display:flex!important;flex-direction:column;gap:4px!important}
+.master-half-chart .class-cell>b{font-size:13px!important;margin-bottom:3px}
+.master-value{display:flex;gap:4px;align-items:flex-start;font-size:9px;line-height:1.2}
+.master-value em{font-style:normal;font-weight:800;opacity:.65;min-width:12px}
+.master-value strong{font-weight:650;overflow-wrap:anywhere}
+.master-key{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:8px;padding:9px 11px;border:1px solid #dce4ee;border-radius:10px;background:#f8fafc}
+.master-key span{font-size:11px;color:#344256}
+.master-key b{color:#172b4d}
+@media(max-width:850px){
+  .master-split-view{grid-template-columns:1fr}
+  .master-half-chart{min-height:510px}
+  .merged-classification-chart.view-master{min-height:620px}
+}
+ 
+/* Master compact mode: sequence numbers in tiles and the full key in the chart centre */
+.view-master .detail{grid-template-columns:18px minmax(0,1fr)!important;gap:3px!important}
+.view-master .detail i{font-weight:800;font-size:8px!important;opacity:.9;text-align:center}
+.view-master .center{z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:stretch;overflow:hidden;padding:7px!important}
+.view-master .center>b{font-size:14px!important;letter-spacing:.08em;text-align:center;margin-bottom:7px}
+.view-master .master-center-key{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px;text-align:left}
+.view-master .master-center-key span{font-size:10px;line-height:1.25;white-space:normal}
+.view-master .master-center-key strong{font-size:10px;font-weight:900;display:inline-block;min-width:16px}
+@media(max-width:900px){
+  .view-master .master-center-key{gap:3px 6px}
+  .view-master .master-center-key span,.view-master .master-center-key strong{font-size:9px}
+}
 </style></head><body><main>
 <header><h1>Vedic Astrology Reference</h1><p>Separate tables for natural planetary relationships and dignities, plus a fixed-sign South Indian Rasi chart.</p></header>
 
@@ -245,6 +316,7 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
       <button type="button" class="view-toggle" data-view="spiritual" aria-pressed="false"><span class="toggle-number">03</span><span><strong>Spiritual</strong><small>Mental &amp; karmic</small></span></button>
       <button type="button" class="view-toggle" data-view="noPattern" aria-pressed="false"><span class="toggle-number">04</span><span><strong>No Pattern</strong><small>Individual sign attributes</small></span></button>
       <button type="button" class="view-toggle" data-view="common" aria-pressed="false"><span class="toggle-number">05</span><span><strong>Patterns</strong><small>Find repeating groups</small></span></button>
+      <button type="button" class="view-toggle" data-view="master" aria-pressed="false"><span class="toggle-number">06</span><span><strong>Master</strong><small>All sign details together</small></span></button>
     </div>
     <div id="commonSubToggle" class="classification-toggle" style="display:none;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));margin-top:12px" role="group" aria-label="Choose repeating classification pattern">
       <button type="button" class="view-toggle active" data-common-set="two" aria-pressed="true"><span class="toggle-number">2</span><span><strong>2-fold</strong><small>Two repeating groups</small></span></button>
@@ -257,6 +329,10 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
       <button type="button" class="view-toggle active" data-no-pattern-set="rising" aria-pressed="true"><span class="toggle-number">01</span><span><strong>Rising</strong><small>Shirshodaya · Prishtodaya · Ubhayodaya</small></span></button>
       <button type="button" class="view-toggle" data-no-pattern-set="physical" aria-pressed="false"><span class="toggle-number">02</span><span><strong>Physical Form</strong><small>Quadruped · Biped · Aquatic etc.</small></span></button>
       <button type="button" class="view-toggle" data-no-pattern-set="fertility" aria-pressed="false"><span class="toggle-number">03</span><span><strong>Fertility</strong><small>Fruitful · Semi-fruitful · Barren</small></span></button>
+    </div> 
+    <div id="masterSubToggle" class="classification-toggle" style="display:none;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin-top:12px" role="group" aria-label="Choose master chart layout">
+      <button type="button" class="view-toggle active" data-master-mode="compact" aria-pressed="true"><span class="toggle-number">01</span><span><strong>Compact</strong><small>Sequence + values</small></span></button>
+      
     </div>
     <div class="classification-current"><span class="current-kicker">CURRENT VIEW</span><strong id="classificationDescription">Elemental &amp; Physical Dynamics</strong></div>
   </div>
@@ -276,6 +352,19 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
   </div>
   <p class="note" id="classificationNote">Male signs are odd-numbered; female signs are even-numbered. Directional conventions may vary by source.</p>
 
+  <section id="masterSplitView" class="master-split-view" style="display:none" aria-label="Master zodiac split charts">
+    <div class="master-split-panel">
+      <h3>Core &amp; Pattern Classifications</h3>
+      <div class="chart classification-chart merged-classification-chart master-half-chart" id="masterChartCore"></div>
+      <div class="master-key" id="masterCoreKey"></div>
+    </div>
+    <div class="master-split-panel">
+      <h3>Sign Attributes</h3>
+      <div class="chart classification-chart merged-classification-chart master-half-chart" id="masterChartAttributes"></div>
+      <div class="master-key" id="masterAttributesKey"></div>
+    </div>
+  </section>
+
   <section class="classification-explanation" id="classificationExplanation" aria-live="polite">
     <h3 id="classificationExplanationTitle">How to read this chart</h3>
     <div id="classificationExplanationBody">
@@ -284,31 +373,22 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
   </section>
 </div>
 
-<h2>Rasi Pattern Analysis — Overlap Matrix</h2>
-<p class="sub">Compare all 12 signs across the classifications at once. Repeated values reveal shared groups; each row is one Rasi.</p>
-<div class="card scroll">
-  <table class="relationships pattern-matrix" id="rasiPatternMatrix">
-    <thead><tr><th>Rasi</th><th>Element</th><th>Modality</th><th>Odd / Even</th><th>Gender</th><th>Rasi nature</th><th>Guna</th><th>Purushartha</th><th>Direction</th><th>Day / Night</th><th>Ruler</th></tr></thead>
-    <tbody id="rasiPatternMatrixBody"></tbody>
-  </table>
-</div>
-<p class="note">Overlap matrix note: repeated values indicate shared sign classifications, not necessarily identical horoscope results. The ruler column uses the seven classical visible grahas; Rahu and Ketu are not assigned sign ownership in this standard seven-ruler scheme.</p>
 
 <script>
 (function(){
   const signs = [
-    {name:"Aries", fertility:"Barren", profile:"Bold, pioneering and action-oriented; associated with initiative, courage and quick starts.", ruler:"Mars", element:"Fire · Agni", mobility:"Movable · Chara", direction:"East", gender:"Male (+)", polarity:"Odd", signNature:"Natural malefic", rulerNature:"Natural malefic", body:"Head", animal:"Quadruped", habitat:"Dry, rocky terrain", rising:"Prishtodaya · hind-rising", purushartha:"Dharma", guna:"Rajas", varna:"Kshatriya", strength:"Day sign · Divabali"},
-    {name:"Taurus", fertility:"Semi-fruitful", profile:"Steady, patient and security-oriented; associated with endurance, resources and the cultivation of value.", ruler:"Venus", element:"Earth · Prithvi", mobility:"Fixed · Sthira", direction:"South", gender:"Female (−)", polarity:"Even", signNature:"Natural benefic", rulerNature:"Natural benefic", body:"Face, neck", animal:"Quadruped", habitat:"Fields / grazing land", rising:"Prishtodaya · hind-rising", purushartha:"Artha", guna:"Tamas", varna:"Vaishya", strength:"Night sign · Ratribali"},
-    {name:"Gemini", fertility:"Barren", profile:"Curious, communicative and adaptable; associated with learning, ideas and exchange.", ruler:"Mercury", element:"Air · Vayu", mobility:"Dual · Dvisvabhava", direction:"West", gender:"Male (+)", polarity:"Odd", signNature:"Natural malefic", rulerNature:"Variable", body:"Arms, shoulders", animal:"Biped / human", habitat:"Towns / inhabited places", rising:"Shirshodaya · head-rising", purushartha:"Kama", guna:"Sattva", varna:"Shudra", strength:"Day sign · Divabali"},
-    {name:"Cancer", fertility:"Fruitful", profile:"Protective, receptive and nurturing; associated with care, belonging and emotional security.", ruler:"Moon", element:"Water · Jala", mobility:"Movable · Chara", direction:"North", gender:"Female (−)", polarity:"Even", signNature:"Natural benefic", rulerNature:"Variable", body:"Chest, breasts", animal:"Water-dwelling", habitat:"Rivers, lakes, marshes", rising:"Prishtodaya · hind-rising", purushartha:"Moksha", guna:"Rajas", varna:"Brahmin", strength:"Night sign · Ratribali"},
-    {name:"Leo", fertility:"Barren", profile:"Expressive, confident and creative; associated with leadership, visibility and self-expression.", ruler:"Sun", element:"Fire · Agni", mobility:"Fixed · Sthira", direction:"East", gender:"Male (+)", polarity:"Odd", signNature:"Natural malefic", rulerNature:"Natural malefic", body:"Heart, upper abdomen", animal:"Quadruped", habitat:"Forests / hills", rising:"Shirshodaya · head-rising", purushartha:"Dharma", guna:"Tamas", varna:"Kshatriya", strength:"Day sign · Divabali"},
-    {name:"Virgo", fertility:"Barren", profile:"Analytical, practical and detail-focused; associated with discernment, improvement and service.", ruler:"Mercury", element:"Earth · Prithvi", mobility:"Dual · Dvisvabhava", direction:"South", gender:"Female (−)", polarity:"Even", signNature:"Natural benefic", rulerNature:"Variable", body:"Abdomen, intestines", animal:"Biped / human", habitat:"Cultivated land", rising:"Shirshodaya · head-rising", purushartha:"Artha", guna:"Sattva", varna:"Vaishya", strength:"Day sign · Divabali"},
-    {name:"Libra", fertility:"Semi-fruitful", profile:"Balanced, sociable and relationship-oriented; associated with harmony, fairness and negotiation.", ruler:"Venus", element:"Air · Vayu", mobility:"Movable · Chara", direction:"West", gender:"Male (+)", polarity:"Odd", signNature:"Natural malefic", rulerNature:"Natural benefic", body:"Waist, lower back", animal:"Biped / human", habitat:"Markets / public places", rising:"Shirshodaya · head-rising", purushartha:"Kama", guna:"Rajas", varna:"Shudra", strength:"Day sign · Divabali"},
-    {name:"Scorpio", fertility:"Fruitful", profile:"Intense, private and penetrating; associated with depth, resilience and transformation.", ruler:"Mars", element:"Water · Jala", mobility:"Fixed · Sthira", direction:"North", gender:"Female (−)", polarity:"Even", signNature:"Natural benefic", rulerNature:"Natural malefic", body:"Reproductive organs", animal:"Insect / creeping creature", habitat:"Hidden, damp places", rising:"Shirshodaya · head-rising", purushartha:"Moksha", guna:"Tamas", varna:"Brahmin", strength:"Night sign · Ratribali"},
-    {name:"Sagittarius", fertility:"Semi-fruitful", profile:"Exploratory, idealistic and knowledge-seeking; associated with learning, principles and expansion.", ruler:"Jupiter", element:"Fire · Agni", mobility:"Dual · Dvisvabhava", direction:"East", gender:"Male (+)", polarity:"Odd", signNature:"Natural malefic", rulerNature:"Natural benefic", body:"Thighs", animal:"Human + quadruped (mixed)", habitat:"Open fields / high ground", rising:"Rising style varies by source", purushartha:"Dharma", guna:"Sattva", varna:"Kshatriya", strength:"Day sign · Divabali"},
-    {name:"Capricorn", fertility:"Semi-fruitful", profile:"Disciplined, pragmatic and goal-focused; associated with responsibility, structure and long-term achievement.", ruler:"Saturn", element:"Earth · Prithvi", mobility:"Movable · Chara", direction:"South", gender:"Female (−)", polarity:"Even", signNature:"Natural benefic", rulerNature:"Natural malefic", body:"Knees", animal:"Quadruped + aquatic (mixed)", habitat:"Rocky places / shores", rising:"Prishtodaya · hind-rising", purushartha:"Artha", guna:"Rajas", varna:"Vaishya", strength:"Night sign · Ratribali"},
-    {name:"Aquarius", fertility:"Semi-fruitful", profile:"Independent, conceptual and community-minded; associated with systems, innovation and collective concerns.", ruler:"Saturn", element:"Air · Vayu", mobility:"Fixed · Sthira", direction:"West", gender:"Male (+)", polarity:"Odd", signNature:"Natural malefic", rulerNature:"Natural malefic", body:"Calves, ankles", animal:"Biped / human", habitat:"Wells / water-storage places", rising:"Shirshodaya · head-rising", purushartha:"Kama", guna:"Tamas", varna:"Shudra", strength:"Night sign · Ratribali"},
-    {name:"Pisces", fertility:"Fruitful", profile:"Imaginative, empathetic and receptive; associated with compassion, intuition and transcendence.", ruler:"Jupiter", element:"Water · Jala", mobility:"Dual · Dvisvabhava", direction:"North", gender:"Female (−)", polarity:"Even", signNature:"Natural benefic", rulerNature:"Natural benefic", body:"Feet", animal:"Water-dwelling", habitat:"Water bodies / oceans", rising:"Ubhayodaya · both-rising", purushartha:"Moksha", guna:"Sattva", varna:"Brahmin", strength:"Night sign · Ratribali"}
+    {name:"Aries", fertility:"Barren", profile:"Bold, pioneering and action-oriented; associated with initiative, courage and quick starts.", ruler:"Mars", element:"Fire · Agni", mobility:"Movable · Chara", direction:"East", gender:"Male (+)", polarity:"Odd", signNature:"Malefic", rulerNature:"Natural malefic", body:"Head", animal:"Quadruped", habitat:"Dry, rocky terrain", rising:"Prishtodaya · hind-rising", purushartha:"Dharma", guna:"Rajas", varna:"Kshatriya", strength:"Day sign · Divabali"},
+    {name:"Taurus", fertility:"Semi-fruitful", profile:"Steady, patient and security-oriented; associated with endurance, resources and the cultivation of value.", ruler:"Venus", element:"Earth · Prithvi", mobility:"Fixed · Sthira", direction:"South", gender:"Female (−)", polarity:"Even", signNature:"Benefic", rulerNature:"Natural benefic", body:"Face, neck", animal:"Quadruped", habitat:"Fields / grazing land", rising:"Prishtodaya · hind-rising", purushartha:"Artha", guna:"Tamas", varna:"Vaishya", strength:"Night sign · Ratribali"},
+    {name:"Gemini", fertility:"Barren", profile:"Curious, communicative and adaptable; associated with learning, ideas and exchange.", ruler:"Mercury", element:"Air · Vayu", mobility:"Dual · Dvisvabhava", direction:"West", gender:"Male (+)", polarity:"Odd", signNature:"Malefic", rulerNature:"Variable", body:"Arms, shoulders", animal:"Biped / human", habitat:"Towns / inhabited places", rising:"Shirshodaya · head-rising", purushartha:"Kama", guna:"Sattva", varna:"Shudra", strength:"Day sign · Divabali"},
+    {name:"Cancer", fertility:"Fruitful", profile:"Protective, receptive and nurturing; associated with care, belonging and emotional security.", ruler:"Moon", element:"Water · Jala", mobility:"Movable · Chara", direction:"North", gender:"Female (−)", polarity:"Even", signNature:"Benefic", rulerNature:"Variable", body:"Chest, breasts", animal:"Water-dwelling", habitat:"Rivers, lakes, marshes", rising:"Prishtodaya · hind-rising", purushartha:"Moksha", guna:"Rajas", varna:"Brahmin", strength:"Night sign · Ratribali"},
+    {name:"Leo", fertility:"Barren", profile:"Expressive, confident and creative; associated with leadership, visibility and self-expression.", ruler:"Sun", element:"Fire · Agni", mobility:"Fixed · Sthira", direction:"East", gender:"Male (+)", polarity:"Odd", signNature:"Malefic", rulerNature:"Natural malefic", body:"Heart, upper abdomen", animal:"Quadruped", habitat:"Forests / hills", rising:"Shirshodaya · head-rising", purushartha:"Dharma", guna:"Tamas", varna:"Kshatriya", strength:"Day sign · Divabali"},
+    {name:"Virgo", fertility:"Barren", profile:"Analytical, practical and detail-focused; associated with discernment, improvement and service.", ruler:"Mercury", element:"Earth · Prithvi", mobility:"Dual · Dvisvabhava", direction:"South", gender:"Female (−)", polarity:"Even", signNature:"Benefic", rulerNature:"Variable", body:"Abdomen, intestines", animal:"Biped / human", habitat:"Cultivated land", rising:"Shirshodaya · head-rising", purushartha:"Artha", guna:"Sattva", varna:"Vaishya", strength:"Day sign · Divabali"},
+    {name:"Libra", fertility:"Semi-fruitful", profile:"Balanced, sociable and relationship-oriented; associated with harmony, fairness and negotiation.", ruler:"Venus", element:"Air · Vayu", mobility:"Movable · Chara", direction:"West", gender:"Male (+)", polarity:"Odd", signNature:"Malefic", rulerNature:"Natural benefic", body:"Waist, lower back", animal:"Biped / human", habitat:"Markets / public places", rising:"Shirshodaya · head-rising", purushartha:"Kama", guna:"Rajas", varna:"Shudra", strength:"Day sign · Divabali"},
+    {name:"Scorpio", fertility:"Fruitful", profile:"Intense, private and penetrating; associated with depth, resilience and transformation.", ruler:"Mars", element:"Water · Jala", mobility:"Fixed · Sthira", direction:"North", gender:"Female (−)", polarity:"Even", signNature:"Benefic", rulerNature:"Natural malefic", body:"Reproductive organs", animal:"Insect / creeping creature", habitat:"Hidden, damp places", rising:"Shirshodaya · head-rising", purushartha:"Moksha", guna:"Tamas", varna:"Brahmin", strength:"Night sign · Ratribali"},
+    {name:"Sagittarius", fertility:"Semi-fruitful", profile:"Exploratory, idealistic and knowledge-seeking; associated with learning, principles and expansion.", ruler:"Jupiter", element:"Fire · Agni", mobility:"Dual · Dvisvabhava", direction:"East", gender:"Male (+)", polarity:"Odd", signNature:"Malefic", rulerNature:"Natural benefic", body:"Thighs", animal:"Human + quadruped (mixed)", habitat:"Open fields / high ground", rising:"Rising style varies by source", purushartha:"Dharma", guna:"Sattva", varna:"Kshatriya", strength:"Day sign · Divabali"},
+    {name:"Capricorn", fertility:"Semi-fruitful", profile:"Disciplined, pragmatic and goal-focused; associated with responsibility, structure and long-term achievement.", ruler:"Saturn", element:"Earth · Prithvi", mobility:"Movable · Chara", direction:"South", gender:"Female (−)", polarity:"Even", signNature:"Benefic", rulerNature:"Natural malefic", body:"Knees", animal:"Quadruped + aquatic (mixed)", habitat:"Rocky places / shores", rising:"Prishtodaya · hind-rising", purushartha:"Artha", guna:"Rajas", varna:"Vaishya", strength:"Night sign · Ratribali"},
+    {name:"Aquarius", fertility:"Semi-fruitful", profile:"Independent, conceptual and community-minded; associated with systems, innovation and collective concerns.", ruler:"Saturn", element:"Air · Vayu", mobility:"Fixed · Sthira", direction:"West", gender:"Male (+)", polarity:"Odd", signNature:"Malefic", rulerNature:"Natural malefic", body:"Calves, ankles", animal:"Biped / human", habitat:"Wells / water-storage places", rising:"Shirshodaya · head-rising", purushartha:"Kama", guna:"Tamas", varna:"Shudra", strength:"Night sign · Ratribali"},
+    {name:"Pisces", fertility:"Fruitful", profile:"Imaginative, empathetic and receptive; associated with compassion, intuition and transcendence.", ruler:"Jupiter", element:"Water · Jala", mobility:"Dual · Dvisvabhava", direction:"North", gender:"Female (−)", polarity:"Even", signNature:"Benefic", rulerNature:"Natural benefic", body:"Feet", animal:"Water-dwelling", habitat:"Water bodies / oceans", rising:"Ubhayodaya · both-rising", purushartha:"Moksha", guna:"Sattva", varna:"Brahmin", strength:"Night sign · Ratribali"}
   ];
   const grid = {Pisces:"1/1",Aries:"1/2",Taurus:"1/3",Gemini:"1/4",Aquarius:"2/1",Cancer:"2/4",Capricorn:"3/1",Leo:"3/4",Sagittarius:"4/1",Scorpio:"4/2",Libra:"4/3",Virgo:"4/4"};
   const byName = {}; signs.forEach(s=>byName[s.name]=s);
@@ -412,7 +492,7 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
         <div class="explain-grid">
           <div class="explain-item"><b>Odd and even signs</b><span>Odd-numbered signs (1, 3, 5, 7, 9, 11) are Aries, Gemini, Leo, Libra, Sagittarius and Aquarius. Even-numbered signs (2, 4, 6, 8, 10, 12) are Taurus, Cancer, Virgo, Scorpio, Capricorn and Pisces.</span></div>
           <div class="explain-item"><b>Masculine and feminine</b><span>In this classification, odd signs are masculine and even signs are feminine. This is a sign-level polarity, not a statement about a person's sex or identity.</span></div>
-          <div class="explain-item"><b>Rasi nature: Krura and Saumya</b><span>This chart follows the sign-nature convention shown in the data: odd signs are marked Krura (malefic) and even signs Saumya (benefic). This is the Rasi's classification here, not the natural benefic or malefic status of its ruling planet.</span></div>
+          <div class="explain-item"><b>Rasi nature: Krura and Saumya</b><span>This chart follows the sign-nature convention shown in the data: odd signs are marked Krura (malefic) and even signs Saumya (benefic). This is the Rasi's classification here, not the benefic or malefic status of its ruling planet.</span></div>
           <div class="explain-item"><b>Dina Bala and Ratri Bala</b><span>Day signs are associated with daytime strength; night signs with nighttime strength. Notice that this grouping is independent: Virgo is a day sign despite being even, while Aquarius is a night sign despite being odd.</span></div>
         </div>
         <p><strong>Key point:</strong> do not combine these into one rule. Odd/even, gender, sign nature and day/night strength are separate classification lenses.</p>`;
@@ -514,19 +594,56 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
     body.innerHTML=html;
   }
 
-  function renderPatternMatrix(){
-    const body=document.getElementById("rasiPatternMatrixBody");
-    if(!body) return;
-    body.innerHTML=signs.map(s=>`<tr>
-      <td>${s.name}</td><td>${s.element}</td><td>${s.mobility}</td><td>${s.polarity}</td>
-      <td>${s.gender}</td><td>${s.signNature}</td><td>${s.guna}</td><td>${s.purushartha}</td>
-      <td>${s.direction}</td><td>${s.strength}</td><td>${s.ruler}</td>
-    </tr>`).join("");
+
+  let masterMode="compact";
+  const masterCoreFields=[
+    ["Element","element"],["Modality","mobility"],["Number","polarity"],["Gender","gender"],
+    ["Rasi nature","signNature"],["Guna","guna"],["Purushartha","purushartha"],["Direction","direction"]
+  ];
+  const masterAttributeFields=[
+    ["Varna","varna"],["Day / Night","strength"],["Ruler","ruler"],["Body part","body"],
+    ["Physical form","animal"],["Habitat","habitat"],["Rising","rising"],["Fertility","fertility"]
+  ];
+  function makeMasterChart(containerId, keyId, fields, offset){
+    const host=document.getElementById(containerId);
+    const key=document.getElementById(keyId);
+    const order=["Pisces","Aries","Taurus","Gemini","Aquarius","Cancer","Capricorn","Leo","Sagittarius","Scorpio","Libra","Virgo"];
+    const grid={Pisces:"1/1",Aries:"1/2",Taurus:"1/3",Gemini:"1/4",Aquarius:"2/1",Cancer:"2/4",Capricorn:"3/1",Leo:"3/4",Sagittarius:"4/1",Scorpio:"4/2",Libra:"4/3",Virgo:"4/4"};
+    host.innerHTML=order.map(n=>'<div class="cell" data-rasi="'+n+'"></div>').join("")+
+      '<div class="center"><b>Master Zodiac</b><span class="meta">South Indian · fixed sign layout</span></div>';
+    host.querySelectorAll("[data-rasi]").forEach(el=>{
+      const s=byName[el.dataset.rasi];
+      el.style.gridArea=grid[s.name];
+      el.classList.add(s.element.startsWith("Fire")?"elem-fire":s.element.startsWith("Earth")?"elem-earth":s.element.startsWith("Air")?"elem-air":"elem-water");
+      el.innerHTML='<div class="class-cell"><b>'+s.name+'</b>'+fields.map(([label,k],idx)=>{
+        let val=s[k]??"";
+        if(k==="signNature") val=val.replace(/^Natural\s+/,"");
+        if(k==="strength") val=val.replace(" sign · "," · ");
+        if(k==="rising") val=val.replace(" · "," / ");
+        return '<span class="master-value"><em>'+(offset+idx+1)+'</em><strong>'+val+'</strong></span>';
+      }).join("")+'</div>';
+    });
+    key.innerHTML=fields.map(([label],idx)=>'<span><b>'+(offset+idx+1)+'.</b> '+label+'</span>').join("");
+  }
+  function renderMasterSplit(){
+    makeMasterChart("masterChartCore","masterCoreKey",masterCoreFields,0);
+    makeMasterChart("masterChartAttributes","masterAttributesKey",masterAttributeFields,8);
   }
 
   function render(view){
     const configKey=view==="noPattern"?noPatternSet:view;
-    const c=cfg[configKey] || cfg.elemental;
+    const c=view==="master"?{...cfg.elemental}:(cfg[configKey] || cfg.elemental);
+    if(view==="master"){
+      c.title="Master Zodiac Chart · All 12 Rasis";
+      c.sub="All sign-level classifications displayed inside each Rasi";
+      c.fields=[
+        ["Element","element"],["Modality","mobility"],["Number","polarity"],["Gender","gender"],
+        ["Rasi nature","signNature"],["Guna","guna"],["Purushartha","purushartha"],["Direction","direction"],
+        ["Varna","varna"],["Day / Night","strength"],["Ruler","ruler"],["Body part","body"],
+        ["Physical form","animal"],["Habitat","habitat"],["Rising","rising"],["Fertility","fertility"]
+      ];
+      c.note="Complete sign-level reference shown within each zodiac tile. Varna is a traditional astrological sign classification, not a modern caste or social identity. Some correspondences vary by source.";
+    }
     if(view==="common" && commonSet==="four"){
       c.title="Four-fold Repeating Groups · 3 signs each";
       c.sub="Element · Direction · Purushartha";
@@ -554,22 +671,31 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
       c.note="Four separate two-fold classifications are displayed: Odd / Even, Masculine / Feminine, Malefic (Krura) / Benefic (Saumya), and Dina Bala / Ratri Bala. Each pair divides the 12 signs into two groups of six. The day/night grouping is shown independently because its sign membership does not exactly match odd/even.";
     }
     document.getElementById("classificationDescription").textContent=c.title;
-    document.getElementById("classificationCenterTitle").textContent=c.title;
-    document.getElementById("classificationCenterSub").textContent=c.sub;
+    const centerTitle=document.getElementById("classificationCenterTitle");
+    const centerSub=document.getElementById("classificationCenterSub");
+    if(centerTitle) centerTitle.textContent=c.title;
+    if(centerSub) centerSub.textContent=c.sub;
     document.getElementById("classificationNote").textContent=c.note;
     document.getElementById("elementLegend").style.display=view==="elemental"?"flex":"none";
     document.getElementById("commonSubToggle").style.display=view==="common"?"grid":"none";
     document.getElementById("noPatternSubToggle").style.display=view==="noPattern"?"grid":"none";
+    document.getElementById("masterSubToggle").style.display=view==="master"?"grid":"none";
+    const splitMaster=view==="master" && masterMode==="split";
+    document.getElementById("mergedClassificationChart").style.display=splitMaster?"none":"grid";
+    document.getElementById("masterSplitView").style.display=splitMaster?"grid":"none";
     renderPatternLegend(view);
     renderClassificationExplanation(view);
     document.getElementById("mergedClassificationChart").className="chart classification-chart merged-classification-chart view-"+(view==="noPattern"?noPatternSet:view);
+    if(view==="master" && masterMode==="split") renderMasterSplit();
     document.querySelectorAll("#mergedClassificationChart [data-rasi]").forEach(el=>{
       const s=byName[el.dataset.rasi];
       el.style.gridArea=grid[s.name];
       el.className="cell";
       // Keep each sign's color consistent across all three views.
       const elementCls=s.element.startsWith("Fire")?"elem-fire":s.element.startsWith("Earth")?"elem-earth":s.element.startsWith("Air")?"elem-air":"elem-water";
-      if(view==="common"){
+      if(view==="master"){
+        el.classList.add(elementCls);
+      } else if(view==="common"){
         let groupCls="";
         if(commonSet==="two") groupCls=s.polarity==="Odd"?"pattern-group-odd":"pattern-group-even";
         else if(commonSet==="three") groupCls=s.mobility.startsWith("Movable")?"pattern-group-movable":s.mobility.startsWith("Fixed")?"pattern-group-fixed":"pattern-group-dual";
@@ -608,16 +734,26 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
         else if(key==="direction") tokenClass="token-direction";
         else if(key==="gender") tokenClass=s.gender.startsWith("Male")?"token-male":"token-female";
         else if(key==="polarity") tokenClass=s.polarity==="Odd"?"token-male":"token-female";
-        else if(key==="rulerNature" || key==="signNature") tokenClass=(key==="signNature"?s.signNature:s.rulerNature)==="Natural benefic"?"token-guna-sattva":(key==="signNature"?s.signNature:s.rulerNature)==="Natural malefic"?"bio-body":"token-direction";
+        else if(key==="rulerNature" || key==="signNature") tokenClass=(key==="signNature"?s.signNature:s.rulerNature)===(key==="signNature"?"Benefic":"Natural benefic")?"token-guna-sattva":(key==="signNature"?s.signNature:s.rulerNature)===(key==="signNature"?"Malefic":"Natural malefic")?"bio-body":"token-direction";
         else if(key==="body") tokenClass="bio-body";
         else if(key==="animal") tokenClass="bio-animal";
         else if(key==="habitat") tokenClass="bio-habitat";
         else if(key==="rising") tokenClass=s.rising.startsWith("Shirshodaya")?"bio-shirshodaya":s.rising.startsWith("Prishtodaya")?"bio-prishtodaya": "bio-ubhayodaya";
         const displayValue=key==="signNature"?s[key].replace(/^Natural\s+/,""):s[key];
-        return '<span class="detail"><i>'+label+'</i><strong class="'+tokenClass+'">'+displayValue+'</strong></span>';
+        const fieldIndex=c.fields.findIndex(f=>f[1]===key);
+        const fieldLabel=view==="master"?String(fieldIndex+1):label;
+        return '<span class="detail"><i>'+fieldLabel+'</i><strong class="'+tokenClass+'">'+displayValue+'</strong></span>';
       }).join("");
       el.innerHTML='<div class="class-cell"><b>'+s.name+'</b>'+fields+'</div>';
     });
+    const chartCenter=document.querySelector("#mergedClassificationChart .center");
+    if(chartCenter && view==="master"){
+      chartCenter.innerHTML='<b>MASTER KEY</b><div class="master-center-key">'+c.fields.map(([label],idx)=>
+        '<span><strong>'+(idx+1)+'.</strong> '+label+'</span>'
+      ).join("")+'</div>';
+    } else if(chartCenter){
+      chartCenter.innerHTML='<b id="classificationCenterTitle">'+c.title+'</b><span class="meta" id="classificationCenterSub">'+c.sub+'</span>';
+    }
     document.querySelectorAll(".view-toggle[data-view]").forEach(btn=>{
       const active=btn.dataset.view===view;
       btn.classList.toggle("active",active);
@@ -625,6 +761,13 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
     });
   }
   document.querySelectorAll(".view-toggle[data-view]").forEach(btn=>btn.addEventListener("click",()=>render(btn.dataset.view)));
+  document.querySelectorAll(".view-toggle[data-master-mode]").forEach(btn=>btn.addEventListener("click",()=>{
+    masterMode=btn.dataset.masterMode;
+    document.querySelectorAll(".view-toggle[data-master-mode]").forEach(b=>{
+      const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-pressed",active?"true":"false");
+    });
+    render("master");
+  }));
   document.querySelectorAll(".view-toggle[data-no-pattern-set]").forEach(btn=>btn.addEventListener("click",()=>{
     noPatternSet=btn.dataset.noPatternSet;
     document.querySelectorAll(".view-toggle[data-no-pattern-set]").forEach(b=>{
@@ -643,8 +786,10 @@ main h3{margin:18px 0 8px;font-size:17px;color:#24466f}
     });
     render("common");
   }));
-  renderPatternMatrix();
-  render("elemental");
+  // Wait until the browser has completed its initial layout before sizing and painting the chart.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    render("elemental");
+  }));
 })();
 </script>
 <h2>1. Natural Planetary Relationships</h2><p class="sub">Natural (naisargika) relationships are different from functional Subathuvam / Paavathuvam for a specific Lagna.</p><p class="mobile-hint">Table adjusts to your screen width.</p>
