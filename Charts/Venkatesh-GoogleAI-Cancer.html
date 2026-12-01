@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venkatesh — Cancer Lagna 12-Bhava Vedic Astrology Dossier</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --ink: #1e242b;
+    --muted: #5a6470;
+    --accent: #1d4e68;
+    --accent-soft: #e6f0f5;
+    --gold: #b8860b;
+    --border: #dce3e8;
+    --jada-bg: #eef5f9;
+    --jada-ink: #164b68;
+    --uyir-bg: #fdf1f0;
+    --uyir-ink: #7a231e;
+    --warn-bg: #fff8e6;
+    --warn-border: #d97706;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    margin: 0;
+    padding: 24px 16px;
+  }
+  .container { max-width: 980px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  h1 { margin: 0 0 6px 0; font-size: 1.65rem; color: var(--accent); }
+  .subtitle { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  .meta-strip { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: 0.88rem; }
+  .pill { background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  h2 { margin-top: 0; font-size: 1.3rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { margin: 0 0 8px 0; font-size: 1.08rem; color: var(--ink); }
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, minmax(110px, auto));
+    border: 2px solid var(--accent);
+    max-width: 680px;
+    margin: 18px auto;
+    background: #fcfdff;
+  }
+  .cell {
+    border: 1px solid var(--border);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 0.85rem;
+  }
+  .cell-header { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+  .house-badge { background: #e3ecf2; color: var(--accent); padding: 1px 6px; border-radius: 4px; }
+  .lagna-cell { background: #fdf6ec; border: 1.5px solid var(--gold); }
+  .highlight-11th { background: #eef6fa; }
+  .highlight-10th { background: #fdf4eb; }
+  .planets { margin-top: 6px; font-weight: 700; font-size: 0.9rem; line-height: 1.4; }
+  .center-box {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    background: var(--accent-soft);
+  }
+  .center-box strong { font-size: 1.05rem; color: var(--accent); }
+  .center-box span { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .layer-card, .bhava-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    background: #ffffff;
+  }
+  .bhava-card { border-left-color: var(--gold); }
+  .layer-tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .dual-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .jada, .uyir { padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; }
+  .jada { background: var(--jada-bg); color: var(--jada-ink); }
+  .uyir { background: var(--uyir-bg); color: var(--uyir-ink); }
+  .blunt-box {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  @media (max-width: 700px) {
+    .dual-box { grid-template-columns: 1fr; }
+    .chart-grid { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Venkatesh — Cancer Lagna (Kataka) 12-Bhava Dossier</h1>
+  <p class="subtitle">Unfiltered Analysis of Jada Gains, Uyir Karagathuvam &amp; All 12 Bhavas</p>
+  <div class="meta-strip">
+    <span class="pill">Name: Venkatesh</span>
+    <span class="pill">DOB: 16 Apr 1994</span>
+    <span class="pill">Time: 12:06 PM IST</span>
+    <span class="pill">Place: Ramanathapuram, TN</span>
+    <span class="pill">Lagna: Cancer (Kataka)</span>
+  </div>
+</header>
+
+<section>
+  <h2>1. South Indian Rasi Chart (D-1)</h2>
+  <div class="chart-grid">
+    <div class="cell">
+      <div class="cell-header"><span>Pisces / Meena</span><span class="house-badge">9H</span></div>
+      <div class="planets">Mars (Yogakaraka)<br>Mercury [Neecha Bhanga]</div>
+    </div>
+    <div class="cell highlight-10th">
+      <div class="cell-header"><span>Aries / Mesha</span><span class="house-badge">10H</span></div>
+      <div class="planets">Sun [Exalted]</div>
+    </div>
+    <div class="cell highlight-11th">
+      <div class="cell-header"><span>Taurus / Rishabha</span><span class="house-badge">11H</span></div>
+      <div class="planets">Moon [Exalted]<br>Venus [Swakshetra]<br>Ketu</div>
+    </div>
+    <div class="cell">
+      <div class="cell-header"><span>Gemini / Mithuna</span><span class="house-badge">12H</span></div>
+      <div class="planets">—</div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-header"><span>Aquarius / Kumbha</span><span class="house-badge">8H</span></div>
+      <div class="planets">Saturn [Moolatrikona]</div>
+    </div>
+    <div class="center-box">
+      <strong>RASI CHART (D-1)</strong>
+      <span>Cancer Ascendant (Kataka Lagna)</span>
+      <span>16 Apr 1994 • 12:06 PM IST • Ramanathapuram</span>
+    </div>
+    <div class="cell lagna-cell">
+      <div class="cell-header"><span>Cancer / Kataka</span><span class="house-badge">1H (Lagna)</span></div>
+      <div class="planets">ASC (Lagna)</div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-header"><span>Capricorn / Makara</span><span class="house-badge">7H</span></div>
+      <div class="planets">—</div>
+    </div>
+    <div class="cell">
+      <div class="cell-header"><span>Leo / Simha</span><span class="house-badge">2H</span></div>
+      <div class="planets">—</div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-header"><span>Sagittarius / Dhanus</span><span class="house-badge">6H</span></div>
+      <div class="planets">—</div>
+    </div>
+    <div class="cell">
+      <div class="cell-header"><span>Scorpio / Vrischika</span><span class="house-badge">5H</span></div>
+      <div class="planets">Rahu</div>
+    </div>
+    <div class="cell">
+      <div class="cell-header"><span>Libra / Thulam</span><span class="house-badge">4H</span></div>
+      <div class="planets">Jupiter (R)</div>
+    </div>
+    <div class="cell">
+      <div class="cell-header"><span>Virgo / Kanya</span><span class="house-badge">3H</span></div>
+      <div class="planets">—</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Graha (Planet)</th>
+        <th>Sign (Rasi)</th>
+        <th>House</th>
+        <th>Lordships (Cancer Lagna)</th>
+        <th>Dignity &amp; Key Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Moon (Chandra)</strong></td>
+        <td>Taurus (Rishabha)</td>
+        <td>11th House</td>
+        <td>1st (Lagna) Lord</td>
+        <td><strong>Exalted (Uchcha)</strong> — High wealth, gains &amp; emotional resilience</td>
+      </tr>
+      <tr>
+        <td><strong>Venus (Sukra)</strong></td>
+        <td>Taurus (Rishabha)</td>
+        <td>11th House</td>
+        <td>4th &amp; 11th Lord</td>
+        <td><strong>Swakshetra (Own Sign)</strong> — Sukha-Labha Yoga &amp; property/comforts</td>
+      </tr>
+      <tr>
+        <td><strong>Ketu</strong></td>
+        <td>Taurus (Rishabha)</td>
+        <td>11th House</td>
+        <td>Shadow Liberator</td>
+        <td>Detachment inside social circles; unconventional income channels</td>
+      </tr>
+      <tr>
+        <td><strong>Sun (Surya)</strong></td>
+        <td>Aries (Mesha)</td>
+        <td>10th House</td>
+        <td>2nd Lord</td>
+        <td><strong>Exalted (Uchcha) + Digbala</strong> — Commanding career authority &amp; wealth</td>
+      </tr>
+      <tr>
+        <td><strong>Mars (Kuja)</strong></td>
+        <td>Pisces (Meena)</td>
+        <td>9th House</td>
+        <td>5th &amp; 10th Lord</td>
+        <td><strong>Yogakaraka</strong> in 9th house — Dharma-Karma Adhipati Yoga</td>
+      </tr>
+      <tr>
+        <td><strong>Mercury (Budha)</strong></td>
+        <td>Pisces (Meena)</td>
+        <td>9th House</td>
+        <td>3rd &amp; 12th Lord</td>
+        <td><strong>Neecha Bhanga Raja Yoga</strong> (Debilitated but cancelled by Kendra/Exalted lords)</td>
+      </tr>
+      <tr>
+        <td><strong>Saturn (Sani)</strong></td>
+        <td>Aquarius (Kumbha)</td>
+        <td>8th House</td>
+        <td>7th &amp; 8th Lord</td>
+        <td><strong>Moolatrikona</strong> — Sarala Vipareeta Raja Yoga; longevity &amp; marriage tests</td>
+      </tr>
+      <tr>
+        <td><strong>Jupiter (Guru) [R]</strong></td>
+        <td>Libra (Thulam)</td>
+        <td>4th House</td>
+        <td>6th &amp; 9th Lord</td>
+        <td>Digbala (Directional Strength) in 4th; aspects 8th, 10th &amp; 12th houses</td>
+      </tr>
+      <tr>
+        <td><strong>Rahu</strong></td>

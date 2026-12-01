@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taurus Lagna — Complete 12-Bhava Vedic Astrology Dossier</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --ink: #1e242b;
+    --muted: #5a6470;
+    --accent: #7c3f1d;
+    --accent-soft: #f5ebe4;
+    --gold: #b8860b;
+    --border: #e2dcd5;
+    --jada-bg: #eef5f9;
+    --jada-ink: #164b68;
+    --uyir-bg: #fdf1f0;
+    --uyir-ink: #7a231e;
+    --warn-bg: #fff8e6;
+    --warn-border: #d97706;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    margin: 0;
+    padding: 24px 16px;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  h1 { margin: 0 0 6px 0; font-size: 1.65rem; color: var(--accent); }
+  .subtitle { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  .meta-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 0.86rem; }
+  .pill { background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  h2 { margin-top: 0; font-size: 1.32rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { margin: 0 0 8px 0; font-size: 1.06rem; color: var(--ink); }
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, minmax(110px, auto));
+    border: 2px solid var(--accent);
+    max-width: 700px;
+    margin: 18px auto;
+    background: #fffdf9;
+  }
+  .cell {
+    border: 1px solid var(--border);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 0.85rem;
+  }
+  .cell-header { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+  .house-badge { background: #eee7df; color: var(--accent); padding: 1px 6px; border-radius: 4px; }
+  .lagna-cell { background: #fdf6ec; border: 1.5px solid var(--gold); }
+  .highlight-6th { background: #f9f2ec; }
+  .highlight-10th { background: #f0f5fa; }
+  .highlight-papa { background: #fdf3f2; }
+  .planets { margin-top: 6px; font-weight: 700; font-size: 0.9rem; line-height: 1.4; }
+  .center-box {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    background: var(--accent-soft);
+  }
+  .center-box strong { font-size: 1.05rem; color: var(--accent); }
+  .center-box span { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .layer-card, .bhava-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    background: #fffefd;
+  }
+  .bhava-card { border-left-color: var(--gold); }
+  .layer-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .dual-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .jada, .uyir { padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; }
+  .jada { background: var(--jada-bg); color: var(--jada-ink); }
+  .uyir { background: var(--uyir-bg); color: var(--uyir-ink); }
+  .blunt-box {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  .synthesis-box {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--gold);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-top: 16px;
+  }
+  @media (max-width: 700px) {
+    .dual-box { grid-template-columns: 1fr; }
+    .chart-grid { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Taurus Lagna (Rishabha) — Complete 12-Bhava Astrological Dossier</h1>
+  <p class="subtitle">Unfiltered Analysis of All 12 Houses, Uyir &amp; Jada Karagathuvam, In-Laws &amp; Conjugal Intimacy</p>
+  <div class="meta-strip">
+    <span class="pill">DOB: 17 Sep 1994</span>
+    <span class="pill">Time: 10:06 PM IST</span>
+    <span class="pill">Place: Kovilpatti, TN</span>
+    <span class="pill">Ayanamsa: Lahiri</span>
+    <span class="pill">Lagna: Taurus (Rishabha)</span>
+  </div>
+</header>
+
+<section>
+  <h2>1. South Indian Rasi Chart (D-1) &amp; Planetary Dignity</h2>
+  <div class="chart-grid">
+    <div class="cell">
+      <div class="cell-header"><span>Pisces / Meena</span><span class="house-badge">11H</span></div>
+      <div class="planets">—</div>
+    </div>
+    <div class="cell highlight-papa">
+      <div class="cell-header"><span>Aries / Mesha</span><span class="house-badge">12H</span></div>
+      <div class="planets">Ketu</div>
+    </div>
+    <div class="cell lagna-cell">
+      <div class="cell-header"><span>Taurus / Rishabha</span><span class="house-badge">1H (Lagna)</span></div>
+      <div class="planets">ASC (Lagna)<br><small>[Papakartari]</small></div>
+    </div>
+    <div class="cell highlight-papa">
+      <div class="cell-header"><span>Gemini / Mithuna</span><span class="house-badge">2H</span></div>
+      <div class="planets">Mars</div>
+    </div>
+
+    <div class="cell highlight-10th">
+      <div class="cell-header"><span>Aquarius / Kumbha</span><span class="house-badge">10H</span></div>
+      <div class="planets">Moon (Near Pournami)<br>Saturn (R) [Moolatrikona]</div>
+    </div>
+    <div class="center-box">
+      <strong>RASI CHART (D-1)</strong>
+      <span>Taurus Ascendant (Rishabha Lagna)</span>
+      <span>17 Sep 1994 • 22:06 IST • Kovilpatti</span>
+    </div>
+    <div class="cell">
+      <div class="cell-header"><span>Cancer / Kataka</span><span class="house-badge">3H</span></div>
+      <div class="planets">—</div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-header"><span>Capricorn / Makara</span><span class="house-badge">9H</span></div>
+      <div class="planets">—</div>
+    </div>
+    <div class="cell">
+      <div class="cell-header"><span>Leo / Simha</span><span class="house-badge">4H</span></div>
+      <div class="planets">—</div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-header"><span>Sagittarius / Dhanus</span><span class="house-badge">8H</span></div>
+      <div class="planets">—</div>
+    </div>
+    <div class="cell">
+      <div class="cell-header"><span>Scorpio / Vrischika</span><span class="house-badge">7H</span></div>
+      <div class="planets">—</div>
+    </div>
+    <div class="cell highlight-6th">
+      <div class="cell-header"><span>Libra / Thulam</span><span class="house-badge">6H</span></div>
+      <div class="planets">Venus [Moolatrikona]<br>Jupiter<br>Rahu</div>
+    </div>
+    <div class="cell">
+      <div class="cell-header"><span>Virgo / Kanya</span><span class="house-badge">5H</span></div>
+      <div class="planets">Sun<br>Mercury [Exalted]</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Graha (Planet)</th>
+        <th>Sign (Rasi)</th>
+        <th>House</th>
+        <th>Lordships (for Taurus Lagna)</th>
+        <th>Dignity &amp; Key Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Venus (Sukra)</strong></td>
+        <td>Libra (Thulam)</td>
+        <td>6th House</td>
+        <td>1st (Lagna) &amp; 6th Lord</td>
+        <td><strong>Moolatrikona (13°04')</strong> — Supreme Landlord &amp; Harsha Yoga</td>
+      </tr>
+      <tr>
+        <td><strong>Jupiter (Guru)</strong></td>
+        <td>Libra (Thulam)</td>
+        <td>6th House</td>
+        <td>8th &amp; 11th Lord</td>
+        <td>Triggers Vipareeta Raja Yoga; aspects 10H, 12H &amp; 2H</td>
+      </tr>
+      <tr>
+        <td><strong>Rahu</strong></td>
+        <td>Libra (Thulam)</td>
+        <td>6th House</td>
+        <td>Shadow Amplifier</td>
+        <td>Amplifies Moolatrikona Venus in an Upachaya powerhouse</td>
+      </tr>
+      <tr>
+        <td><strong>Moon (Chandra)</strong></td>
+        <td>Aquarius (Kumbha)</td>
+        <td>10th House</td>
+        <td>3rd Lord</td>
+        <td><strong>Near Pournami (High Paksha Bala)</strong> — Strong benefic mind</td>
+      </tr>
+      <tr>
+        <td><strong>Saturn (Sani) [R]</strong></td>
+        <td>Aquarius (Kumbha)</td>
+        <td>10th House</td>
+        <td>9th &amp; 10th Lord</td>
+        <td><strong>Yogakaraka in Moolatrikona</strong> — Executive Karma-Dharma Yoga</td>
+      </tr>
+      <tr>
+        <td><strong>Sun (Surya)</strong></td>
+        <td>Virgo (Kanya)</td>
+        <td>5th House</td>
+        <td>4th Lord</td>
+        <td>Forms Budhaditya Yoga in a Trikona house</td>
+      </tr>
+      <tr>
+        <td><strong>Mercury (Budha)</strong></td>
+        <td>Virgo (Kanya)</td>
+        <td>5th House</td>
+        <td>2nd &amp; 5th Lord</td>
+        <td><strong>Exalted (Uchcha) &amp; Moolatrikona</strong> — Protects 2H &amp; 5H</td>
+      </tr>
+      <tr>
+        <td><strong>Mars (Kuja)</strong></td>
+        <td>Gemini (Mithuna)</td>
+        <td>2nd House</td>
+        <td>7th &amp; 12th Lord</td>
+        <td>Forms Papakartari on 1H; drives speech, family &amp; marriage</td>
+      </tr>
+      <tr>
+        <td><strong>Ketu</strong></td>
+        <td>Aries (Mesha)</td>
+        <td>12th House</td>
+        <td>Shadow Liberator</td>
+        <td>Forms Papakartari on 1H; detachment &amp; spiritual insight</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>2. Papakartari Yoga on Taurus Lagna &amp; Mars in the 2nd House</h2>
+  <p>Your Taurus Ascendant is hemmed between two natural malefics—<strong>Ketu in the 12th house (Aries)</strong> and <strong>Mars in the 2nd house (Gemini)</strong>—creating a classic <strong>Papakartari Yoga ("scissor effect")</strong> around the 1st house.</p>
+
+  <div class="dual-box">
+    <div class="jada">
+      <strong>Jada Impact (Action &amp; Finances):</strong><br>
+      • <strong>High Pressure to Perform:</strong> Hemming forces you to rely on self-effort rather than luck.<br>
+      • <strong>7th &amp; 12th Lord Mars in 2nd:</strong> Strong earning drive via communication/business, paired with impulsive spending or sudden financial outflows.<br>
+      • <strong>Built-in Relief:</strong> Exalted dispositor <strong>Mercury</strong> in the 5th and <strong>Jupiter's 9th aspect</strong> on the 2nd prevent financial ruin and ensure recovery.
+    </div>
+    <div class="uyir">
+      <strong>Uyir Impact (Temperament, Speech &amp; Family):</strong><br>
+      • <strong>Internal Restlessness:</strong> You often feel squeezed between inner detachment (Ketu in 12H) and external obligations (Mars in 2H).<br>
+      • <strong>Blunt, Sharp Speech:</strong> Mars in Gemini makes your words fast, direct, and cutting under stress—causing friction in immediate family.<br>
+      • <strong>Health Note:</strong> Guard throat, teeth, eyes, neck, and heat/inflammation triggers.
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>3. Foundation-First 5-Layer Breakdown of the 6th House (Libra)</h2>
+  <div class="layer-card">
+    <span class="layer-tag">Layer 1 — Foundation</span>
+    <h3>6th Lord Venus Sitting in Itself (Swakshetra in Libra)</h3>
+    <p>The landlord of the 6th house sits in its own sign, making the house self-contained and resilient against enemies, debt, and chronic collapse.</p>
+  </div>
+  <div class="layer-card">
+    <span class="layer-tag">Layer 2 — Royal Dignity</span>
+    <h3>Venus in Moolatrikona (13°04' Libra)</h3>
+    <p>Between 0°–15° Libra, Venus occupies its royal throne—exercising supreme dispositor authority over Jupiter and Rahu.</p>
+  </div>
+  <div class="layer-card">
+    <span class="layer-tag">Layer 3 — Dual Lordship</span>
+    <h3>Venus as Ascendant (1st) Lord — Harsha Vipareeta Raja Yoga</h3>
+    <p>Owning both the 1st and 6th houses in Moolatrikona triggers <strong>Harsha Vipareeta Raja Yoga</strong>: overcoming obstacles directly fuels your rise in status and wealth.</p>
+  </div>
+  <div class="layer-card">
+    <span class="layer-tag">Layer 4 — Adding Jupiter</span>
+    <h3>+ Jupiter in Libra (8th &amp; 11th Lord)</h3>
+    <p>Expands the scale of rivals while triggering a second <strong>Vipareeta Raja Yoga</strong> (sudden windfalls after crises) and casting benefic aspects onto the <strong>10th, 12th, and 2nd houses</strong>.</p>
+  </div>
+  <div class="layer-card">
+    <span class="layer-tag">Layer 5 — Adding Rahu</span>
+    <h3>+ Rahu in Libra (The Strategic Turbocharger)</h3>
+    <p>Multiplies Moolatrikona Venus's diplomacy and Jupiter's strategy 10x for worldly (<em>Jada</em>) victory, while demanding strict discipline in relationships and metabolic health (<em>Uyir</em>).</p>
+  </div>
+
+  <div class="blunt-box">
+    <strong>Unfiltered Uyir Verdict:</strong> Neither Venus nor Jupiter suffers total destruction because <strong>Venus is in Moolatrikona</strong> and <strong>5th-Lord Mercury is exalted</strong>. However, you do not get effortless, textbook personal life results: expect high expectations and daily routine friction in marriage (<em>Kalatra Karaka</em> in 6H + Rahu), strict vulnerability to blood sugar/liver/kidney/allergy issues if diet slips, and delays/unconventional paths regarding children and traditional elders.
+  </div>
+</section>
+
+<section>
+  <h2>4. 10th House Moon–Saturn Conjunction (Aquarius)</h2>
+  <p>Your <strong>Near-Pournami Moon (3rd Lord, high Paksha Bala)</strong> conjoins <strong>Retrograde Moolatrikona Saturn (Yogakaraka 9th &amp; 10th Lord)</strong> in the 10th house—forming an executive <strong>Karma-Dharma Raja Yoga</strong>.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Dimension</th>
+        <th>Strong Moon (Your Chart: Near Pournami)</th>
+        <th>Weak Moon (Waning / Amavasya / Afflicted)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mental State</strong></td>
+        <td>Calm focus, emotional resilience, and structured wisdom (though duty-heavy).</td>
+        <td>Pessimism, chronic worry, and emotional isolation (<em>Visha Yoga</em>).</td>
+      </tr>
+      <tr>
+        <td><strong>Career &amp; Status</strong></td>
+        <td>High public trust, institutional authority, and steady executive rise.</td>
+        <td>Career delays and thankless heavy workloads.</td>
+      </tr>
+      <tr>
+        <td><strong>Bond with Mother</strong></td>
+        <td>Mutual respect, duty, and appreciation for structured upbringing.</td>
+        <td>Emotional distance or persistent worry over mother's health.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Complete Bhava-by-Bhava Analysis (All 12 Houses)</h2>
+  <p>A dedicated, unvarnished breakdown of every individual house in your horoscope:</p>
+
+  <div class="bhava-card">
+    <span class="layer-tag">1st Bhava (Tanu Bhava) — Taurus</span>
+    <h3>Self, Physical Body, Vitality &amp; Life Direction</h3>
+    <p><strong>Configuration:</strong> Hemmed in <em>Papakartari Yoga</em> (Ketu in 12H, Mars in 2H); Lagna Lord Venus in Moolatrikona in the 6th house.</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> You are built for competitive resilience, problem-solving, and strategic self-reliance rather than an easy, passive path.</div>
+      <div class="uyir"><strong>Uyir Impact:</strong> Prone to internal restlessness from hemming; physical vitality stays strong only when daily diet, sleep, and exercise routines are strictly maintained.</div>
+    </div>
+  </div>
+
+  <div class="bhava-card">
+    <span class="layer-tag">2nd Bhava (Dhana &amp; Kutumba Bhava) — Gemini</span>
+    <h3>Accumulated Wealth, Speech &amp; Immediate Family</h3>
+    <p><strong>Configuration:</strong> Occupied by <strong>Mars (7th &amp; 12th Lord)</strong>; aspected by <strong>Jupiter (9th aspect)</strong>; dispositor <strong>Mercury is exalted</strong> in the 5th.</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> Strong wealth accumulation over time thanks to Exalted 2nd-Lord Mercury and Jupiter's aspect, though Mars triggers periodic family/partner-driven expenses.</div>
+      <div class="uyir"><strong>Uyir Impact:</strong> Direct, blunt, or argumentative speech under pressure creates friction with immediate family members; conscious diplomacy is required.</div>
+    </div>
+  </div>
+
+  <div class="bhava-card">
+    <span class="layer-tag">3rd Bhava (Sahaja &amp; Parakrama Bhava) — Cancer</span>
+    <h3>Courage, Initiative, Younger Siblings &amp; Communication</h3>
+    <p><strong>Configuration:</strong> Empty sign of Cancer; <strong>3rd Lord Moon (Near Pournami)</strong> sits in the 10th house with Yogakaraka Saturn.</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> Your personal effort, communication, and courage feed directly into your career authority and public standing (3rd lord in 10th).</div>
+      <div class="uyir"><strong>Uyir Impact:</strong> Practical, duty-bound relationship with younger siblings or peers; you express care through responsibility rather than overt emotion.</div>
+    </div>
+  </div>
+
+  <div class="bhava-card">
+    <span class="layer-tag">4th Bhava (Sukha &amp; Matru Bhava) — Leo</span>
+    <h3>Mother, Home Environment, Property &amp; Peace of Mind</h3>
+    <p><strong>Configuration:</strong> Empty sign of Leo; <strong>4th Lord Sun</strong> sits in the 5th house (Virgo) with Exalted Mercury (<em>Budhaditya Yoga</em>).</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> Good prospects for property, vehicles, and comfort acquired through intelligence, education, or calculated investments.</div>
+      <div class="uyir"><strong>Uyir Impact:</strong> Because Saturn (in 10H) aspects the 4th house and Sun sits in analytical Virgo, home life feels structured and serious; mother is principled and disciplined.</div>
+    </div>
+  </div>
+
+  <div class="bhava-card">
+    <span class="layer-tag">5th Bhava (Putra &amp; Buddhi Bhava) — Virgo</span>
+    <h3>Intelligence, Children, Education &amp; Speculation</h3>
+    <p><strong>Configuration:</strong> Occupied by <strong>Exalted Mercury (2nd &amp; 5th Lord) + Sun (4th Lord)</strong>.</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> One of the strongest pillars of your chart—sharp analytical intellect, financial acumen, and strong merit in education/advisory fields.</div>
+      <div class="uyir"><strong>Uyir Impact:</strong> Exalted 5th-Lord Mercury in the 5th house guarantees children and intelligent progeny, overriding the delays caused by Jupiter + Rahu in the 6th.</div>
+    </div>
+  </div>
+
+  <div class="bhava-card">
+    <span class="layer-tag">6th Bhava (Roga, Rina &amp; Ripu Bhava) — Libra</span>
+    <h3>Enemies, Debts, Litigation, Service &amp; Health</h3>
+    <p><strong>Configuration:</strong> <strong>Moolatrikona Venus (1st &amp; 6th Lord) + Jupiter (8th &amp; 11th Lord) + Rahu</strong> (<em>Harsha Vipareeta Raja Yoga</em>).</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> Unbeatable competitive edge; you outmaneuver rivals, turn disputes/debts into gains, and excel in high-stakes service, law, medicine, finance, or consulting.</div>
+      <div class="uyir"><strong>Uyir Impact:</strong> Primary health vulnerability zone—watch blood sugar, liver, kidneys, hormones, and allergies. Avoid high-sugar or toxic lifestyles.</div>
+    </div>
+  </div>
+
+  <div class="bhava-card">
+    <span class="layer-tag">7th Bhava (Kalatra Bhava) — Scorpio</span>
+    <h3>Marriage, Spouse &amp; Business Partnerships</h3>
+    <p><strong>Configuration:</strong> Empty sign of Scorpio; <strong>7th Lord Mars</strong> sits in the 2nd house (Gemini); <em>Kalatra Karaka</em> Venus sits in the 6th house with Rahu.</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> Spouse brings strong financial/family involvement (7th lord in 2H) and may come from a distinct background, profession, or work-linked circle.</div>
+      <div class="uyir"><strong>Uyir Impact:</strong> Marriage requires conscious effort and adjustment—expect debates over daily routines, blunt speech (Mars in 2H), and high expectations (Venus + Rahu in 6H), buffered by Venus's Moolatrikona grace.</div>
+    </div>
+  </div>
+
+  <div class="bhava-card">
+    <span class="layer-tag">8th Bhava (Ayur &amp; Randhra Bhava) — Sagittarius</span>
+    <h3>Relationship with In-Laws, Joint Assets, Sudden Events &amp; Longevity</h3>
+    <p><strong>Configuration:</strong> Empty sign of Sagittarius; <strong>8th Lord Jupiter</strong> sits in the 6th house (Libra) with Moolatrikona Venus and Rahu.</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> Triggers <em>Vipareeta Raja Yoga</em>—sudden windfalls, insurance/settlement gains, and hidden support emerge directly out of resolving conflicts or crises.</div>
+      <div class="uyir"><strong>Uyir Impact (In-Laws &amp; Transformation):</strong> Because the 8th lord (in-laws) sits in the 6th house (disputes/service) with Rahu, <strong>relations with in-laws require firm, polite boundaries</strong>. Expect ideological differences, occasional misunderstandings, or feeling obligated to solve their problems; keeping respectful distance preserves peace.</div>
+    </div>
+  </div>
+
+  <div class="bhava-card">
+    <span class="layer-tag">9th Bhava (Bhagya &amp; Dharma Bhava) — Capricorn</span>
+    <h3>Father, Fortune, Higher Wisdom &amp; Long-Distance Travel</h3>
+    <p><strong>Configuration:</strong> Empty sign of Capricorn; <strong>9th Lord Saturn (Yogakaraka)</strong> sits in Moolatrikona in the 10th house with the bright Moon.</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> Fortune manifests through hard work, ethics, and career mastery rather than blind luck (<em>Dharma-Karma Adhipati Yoga</em>).</div>
+      <div class="uyir"><strong>Uyir Impact:</strong> Father is likely hardworking, disciplined, or career-focused; relationship with him is rooted in duty and respect, though you question rigid traditions (Jupiter + Rahu).</div>
+    </div>
+  </div>
+
+  <div class="bhava-card">
+    <span class="layer-tag">10th Bhava (Karma Bhava) — Aquarius</span>
+    <h3>Career, Public Reputation, Authority &amp; Achievements</h3>
+    <p><strong>Configuration:</strong> <strong>Yogakaraka Saturn (R) [Moolatrikona] + Near-Pournami Moon (3rd Lord)</strong>; blessed by <strong>Jupiter's 5th aspect</strong>.</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> Crown jewel of your chart—enduring executive authority, public credibility, institutional leadership, and ethical protection in career.</div>
+      <div class="uyir"><strong>Uyir Impact:</strong> Strong sense of public duty and responsibility; you carry heavy professional weight calmly without losing composure.</div>
+    </div>
+  </div>
+
+  <div class="bhava-card">
+    <span class="layer-tag">11th Bhava (Labha Bhava) — Pisces</span>
+    <h3>Income Flow, Fulfillment of Desires, Networks &amp; Elder Siblings</h3>
+    <p><strong>Configuration:</strong> Empty sign of Pisces; <strong>11th Lord Jupiter</strong> sits in the 6th house (Libra) with Moolatrikona Venus and Rahu.</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> Gains and income flow directly from competitive industries, problem-solving, foreign networks, and high-stakes work—amplified massively by Rahu.</div>
+      <div class="uyir"><strong>Uyir Impact:</strong> Social circles are unconventional, diverse, or work-driven; elder siblings or senior peers may live far away or follow non-traditional paths.</div>
+    </div>
+  </div>
+
+  <div class="bhava-card">
+    <span class="layer-tag">12th Bhava (Vyaya &amp; Shayana Bhava) — Aries</span>
+    <h3>Conjugal Intimacy (Bed Pleasures), Expenses, Foreign Lands &amp; Liberation</h3>
+    <p><strong>Configuration:</strong> Occupied by <strong>Ketu</strong>; <strong>12th Lord Mars</strong> sits in the 2nd house; aspected directly by <strong>Moolatrikona Venus + Jupiter + Rahu (7th aspect)</strong>.</p>
+    <div class="dual-box">
+      <div class="jada"><strong>Jada Impact:</strong> Strong foreign connections, import/export or overseas opportunities, and expenses channeled into family/assets (12th lord in 2H) or spiritual/charitable pursuits.</div>
+      <div class="uyir"><strong>Uyir Impact (Conjugal Intimacy &amp; Sleep):</strong> A classic push-and-pull dynamic: <strong>Ketu in the 12th</strong> creates periods of mental detachment, overthinking, or disrupted sleep, while <strong>Moolatrikona Venus + Rahu + Jupiter's direct 7th aspect</strong> onto the 12th restores sensual warmth, attraction, and private fulfillment once emotional trust and mental relaxation are established.</div>
+    </div>
+  </div>
+
+  <div class="synthesis-box">
+    <strong>Master Horoscope Takeaway:</strong> Your chart is engineered for <strong>high-level worldly execution and resilience</strong>—anchored by Exalted Mercury (5H), Moolatrikona Venus + Rahu + Jupiter (6H), and Moolatrikona Yogakaraka Saturn + Near-Pournami Moon (10H). Your main life lessons center on <strong>softening blunt speech (Mars in 2H), maintaining polite boundaries with in-laws (8th lord in 6H), relaxing mental detachment for conjugal intimacy (Ketu in 12H aspected by Venus/Jupiter), and protecting metabolic health</strong>.
+  </div>
+</section>
+
+</div>
+</body>
+</html>

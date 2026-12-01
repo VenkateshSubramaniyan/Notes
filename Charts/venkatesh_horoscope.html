@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venkatesh – Horoscope Analysis</title>
+<!-- HOW TO USE: edit only the DATA object in the script at the bottom (or paste JSON in the box at the page end and press Apply).
+     Enter sign, degree, minute (and "R" if retrograde) for each planet and the Lagna. Rahu/Ketu: give Rahu only; Ketu is derived.
+     Auto-computed: house, lordships, nakshatra, D9, avastha, dignity, combustion, aspects, yogas, tithi, Vimshottari dasha.
+     You write: bottom, planets[].verdict, houses[n] (v, chip, karaka, jada, uyir, pred), notes. Positions are not computed from birth data;
+     take degrees from your ephemeris or software. -->
+<style>
+:root{--ink:#161a22;--mut:#566070;--line:#d9dde4;--bg:#f5f6f8;--pri:#27396b;--s:#17705f;--m:#a96a0c;--w:#a63a3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Charter,"Iowan Old Style",Georgia,serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 60px}h1{font-size:1.7rem;margin:.2em 0;color:var(--pri)}
+h2{font-size:1.3rem;margin:2em 0 .6em;color:var(--pri);border-bottom:2px solid var(--pri);padding-bottom:4px}h3{font-size:1.05rem;margin:0 0 .4em}
+p,li{margin:.35em 0}.mut{color:var(--mut);font-size:.92rem}.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:.84rem/1.45 system-ui,sans-serif;background:#fff}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#e8ecf5}
+.h{background:#fff;border:1px solid var(--line);border-left:5px solid var(--pri);border-radius:6px;padding:14px 16px;margin:14px 0}.h.s{border-left-color:var(--s)}.h.m{border-left-color:var(--m)}.h.w{border-left-color:var(--w)}
+.chip{font:600 .75rem system-ui,sans-serif;padding:2px 8px;border-radius:99px;color:#fff;margin-left:6px;white-space:nowrap}.chip.s{background:var(--s)}.chip.m{background:var(--m)}.chip.w{background:var(--w)}
+.h p{font-size:.95rem}.h b{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--pri)}.todo{color:var(--mut);font-style:italic}
+.pred{background:#fbf3e4;border-left:3px solid var(--m);padding:8px 12px;margin-top:8px;border-radius:4px}
+.box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 16px}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,minmax(96px,auto));border:2px solid var(--pri);background:#fff;max-width:640px;margin:14px auto;font:.82rem/1.35 system-ui,sans-serif}
+.ch>div{border:1px solid var(--line);padding:5px 7px}.ch small{color:var(--mut);display:flex;justify-content:space-between}.ch b{display:block;font-size:.84rem}
+.ch .lg{background:#e8ecf5;outline:2px solid var(--pri);outline-offset:-3px}.ch .ctr{grid-column:2/4;grid-row:2/4;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#f0f2f8}
+.facts{display:flex;flex-wrap:wrap;gap:6px;font:.8rem system-ui,sans-serif;margin:8px 0}.facts span{background:#e8ecf5;border-radius:99px;padding:3px 10px}
+textarea{width:100%;height:220px;font:12px/1.4 monospace}button{font:600 .85rem system-ui,sans-serif;padding:6px 14px;margin-top:6px}
+@media(max-width:560px){.ch{font-size:.7rem}}
+</style></head><body><main id="app"></main>
+<script>
+const DATA={
+ title:"Horoscope Analysis",
+ birth:{name:"Venkatesh",date:"1994-04-16",time:"12:06",place:"Ramanathapuram, TN",ayanamsa:"Lahiri"},
+ lagna:["Cancer",0,4],
+ planets:{Sun:["Aries",2,17],Moon:["Taurus",29,33],Mars:["Pisces",7,26],Mercury:["Pisces",17,43],
+  Jupiter:["Libra",17,46,"R"],Venus:["Aries",24,2],Saturn:["Aquarius",15,6],Rahu:["Scorpio",1,45]},
+ rahuKetuFullAspects:false,
+ bottom:[
+  "Strongest areas: career and status (exalted Sun and Venus in the 10th, both aspected by Jupiter and Saturn), gains and network (Lagna lord Moon exalted in the 11th), and staying power (Saturn in own sign, vargottama, in the 8th).",
+  "Weakest areas: partnership and marriage (7th lord Saturn sits in the 8th, the 7th house is empty and unaspected, Venus is Mrita in D9 Scorpio), and children or intellect-by-risk (5th has Rahu, aspected by Saturn and Ketu). Mercury is debilitated, so speech, nerves and skin need care; Jupiter in a kendra cancels most of that damage (Neecha Bhanga).",
+  "The planet that decides everything: Jupiter. It is 9th and 6th lord, aspects the 10th, is dispositor of debilitated Mercury, and runs the current Mahadasha.",
+  "Current period: Jupiter Mahadasha (to Jan 2032), Sun Antardasha (Jul 2026 to May 2027). This is a status, authority and career-lift window; Moon Antardasha follows (to Sept 2028) and favours gains and public standing.",
+  "Big caution: the Lagna sits at 0°03′ Cancer, a few seconds of time from Gemini. Confirm the birth time and recheck in proper software before relying on any house reading below."
+ ],
+ verdicts:{
+  Sun:{v:"s",text:"Exalted, vargottama, 2nd lord in the 10th. Strong status and income; Saturn’s aspect adds pressure and delay, not loss."},
+  Moon:{v:"s",text:"Lagna lord exalted in the 11th. Good health of mind, gains and friends; 29°33′ is near the sign end, and Ketu in the same sign makes it a little detached."},
+  Mars:{v:"m",text:"Yogakaraka (5L + 10L) in the 9th, in Jupiter’s sign, which is excellent by house; Vriddha avastha and D9 Virgo dilute it."},
+  Mercury:{v:"m",text:"Debilitated, but Jupiter in the 4th (kendra) gives Neecha Bhanga; sits just outside combustion orb. Business and speech work through effort."},
+  Jupiter:{v:"m",text:"Retrograde in the 4th, own sign in D9 (Pisces). Strong in substance and in charge now; 6L load and no Gajakesari."},
+  Venus:{v:"m",text:"4L + 11L in the 10th gives comfort through career; Mrita avastha and D9 Scorpio weaken the spouse and pleasure side."},
+  Saturn:{v:"s",text:"Moolatrikona, vargottama; strongest planet by sign. It is also 7L in the 8th, so it brings delay and strain to partnership."},
+  Rahu:{v:"m",text:"In the 5th in a Mars sign. Unconventional intelligence and speculation; complications or delay for children and study continuity."},
+  Ketu:{v:"m",text:"In the 11th with the exalted Moon. Detached about gains, supports spiritual or research leanings; quiet strength."}
+ },
+ houses:{
+  1:{v:"s",chip:"Strong",karaka:"Sun (vitality, self)",
+   jada:"Body is built for endurance; looks and bearing are steady.",uyir:"Sensitive, protective, mood-driven; strong self-preservation.",
+   pred:"Lagna lord Moon is exalted in the 11th, so health recovers fast and results come through people and networks. Verify the Lagna first: it is at the Gemini/Cancer boundary."},
+  2:{v:"s",chip:"Strong",karaka:"Jupiter (wealth), Mercury (speech)",
+   jada:"Income and savings grow with rank; family wealth is stable.",uyir:"Authoritative speech; Saturn’s aspect can make it blunt or cold.",
+   pred:"Money improves through authority, government or large institutions. Expect friction with family elders over finances, but savings build steadily."},
+  3:{v:"m",chip:"Mixed",karaka:"Mars (courage, siblings), Mercury (skills)",
+   jada:"Effort-based gains; skills improve slowly with practice.",uyir:"Courage comes in bursts; communication is the weak point.",
+   pred:"Younger siblings or close peers matter, with some friction. Writing, speaking and technical skills need deliberate work, and the Neecha Bhanga helps in the end."},
+  4:{v:"m",chip:"Mixed",karaka:"Moon (mother, peace), Venus (vehicles), Mars (land)",
+   jada:"Property and vehicles are possible but come later; home may be away from birthplace.",uyir:"Inner restlessness; mother is a strong influence.",
+   pred:"Education and property come in the Jupiter period. Venus in the 10th ties home life to career, so a move for work is likely. Peace at home needs effort."},
+  5:{v:"m",chip:"Mixed, delayed",karaka:"Jupiter (children, wisdom)",
+   jada:"Gains from speculation are uneven; avoid leverage.",uyir:"Sharp, unconventional mind; worry and overthinking.",
+   pred:"Children and creative or risk ventures run late or take an unusual form. Mars as 5th lord in the 9th is a good fallback for fortune through dharma and mentors."},
+  6:{v:"m",chip:"Quiet",karaka:"Saturn (service), Mars (enemies)",
+   jada:"Debts and rivals stay manageable; empty house, lord in a kendra.",uyir:"Digestive and nervous strain under stress.",
+   pred:"Disputes are rare and settle without much cost. Health issues, if any, are lifestyle-linked rather than structural."},
+  7:{v:"w",chip:"Delayed",karaka:"Venus (spouse)",
+   jada:"Business partnerships need clear terms.",uyir:"Partner is mature, serious or Saturnine; emotional distance risk.",
+   pred:"Marriage comes later than average and needs patience. The 7th lord in the 8th brings strain, so build the partnership slowly. Saturn’s own-sign strength prevents a break."},
+  8:{v:"s",chip:"Strong, with cost",karaka:"Saturn (longevity)",
+   jada:"Inheritance or sudden gains are possible; hidden matters in finance.",uyir:"Chronic or slow ailments, but strong life force; interest in research and the occult.",
+   pred:"Longevity is good. Expect a major transformation in the Saturn Mahadasha (from 2032), which is productive but heavy."},
+  9:{v:"s",chip:"Strong, uneven",karaka:"Jupiter (dharma), Sun (father)",
+   jada:"Luck comes through mentors and higher study; the 10L in the 9th is a major asset.",uyir:"Faith is practical, not blind; father relationship carries a lesson.",
+   pred:"Fortune rises with effort. Mars and Mercury here make the luck work-driven, and the Mars-Jupiter link is the backbone of career growth."},
+  10:{v:"s",chip:"Very strong",karaka:"Sun (authority), Mercury (business), Saturn (work)",
+   jada:"Exalted Sun and Venus with Jupiter and Saturn watching: rank, recognition, steady promotions.",uyir:"Identity is built on work; pride in status.",
+   pred:"This is the best house in the chart. Expect visible success in authority roles; the Sun Antardasha (to May 2027) is a good time to push for position."},
+  11:{v:"s",chip:"Strong",karaka:"Jupiter (gains), Saturn (income stability)",
+   jada:"Gains from networks and several income sources.",uyir:"Friends are important; desires are met by patience.",
+   pred:"Exalted Lagna lord here means money tends to reach you. Ketu keeps you detached, so wealth is used rather than hoarded."},
+  12:{v:"m",chip:"Mixed",karaka:"Saturn (loss), Ketu (liberation)",
+   jada:"Expenses go to property, family and travel; Mars and Jupiter aspect, so spending is purposeful.",uyir:"Sleep can suffer with stress; there is room for a spiritual life.",
+   pred:"Some period abroad or far from home is possible. Spending is controlled, not wasteful. Keep a sleep routine."}
+ },
+ notes:[
+  "Positions are my own calculation from the birth data using low-precision analytical formulas, not a Swiss Ephemeris. Expect about 1–2′ error for most planets, up to about 0.3° for the Moon. Rahu is the mean node. Ayanamsa is Lahiri (about 23°46′). Please confirm every degree with your ephemeris or software before relying on this.",
+  "The Lagna is 0°03′ Cancer, within a few seconds of time from the Gemini border. A tiny change in birth time, longitude or ayanamsa flips it to Gemini, which would change every house, lordship and aspect above. This is the most important thing to verify.",
+  "Moon is at 29°33′ Taurus, near the sign end. If your software puts it in Gemini, the D9 changes; the Mrigashira nakshatra and Mars dasha at birth stay the same unless the Moon is past 60°.",
+  "Assumed: male chart, birth time 12:06 PM IST, Ramanathapuram at about 9.36°N 78.84°E.",
+  "Mercury is 14.6° from the Sun, just outside the 14° combustion orb used by the template, so it is shown as not combust. Neecha Bhanga is taken from the dispositor Jupiter being in a kendra from the Lagna.",
+  "Readings use traditional Parashari rules and are tendencies, not certainties. Strength is a qualitative ledger, not Shadbala. Dasha dates shift with birth-time error."
+ ]
+};
+
+const S=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const SL=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
+const NAK="Ashwini,Bharani,Krittika,Rohini,Mrigashira,Ardra,Punarvasu,Pushya,Ashlesha,Magha,P.Phalguni,U.Phalguni,Hasta,Chitra,Swati,Vishakha,Anuradha,Jyeshtha,Mula,P.Ashadha,U.Ashadha,Shravana,Dhanishta,Shatabhisha,P.Bhadrapada,U.Bhadrapada,Revati".split(",");
+const DL=["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"],YR={Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn:19,Mercury:17};
+const EX={Sun:"Aries",Moon:"Taurus",Mars:"Capricorn",Mercury:"Virgo",Jupiter:"Cancer",Venus:"Pisces",Saturn:"Libra"},DB={Sun:"Libra",Moon:"Scorpio",Mars:"Cancer",Mercury:"Pisces",Jupiter:"Capricorn",Venus:"Virgo",Saturn:"Aries"};
+const MT={Sun:["Leo",0,20],Moon:["Taurus",3,30],Mars:["Aries",0,12],Mercury:["Virgo",16,20],Jupiter:["Sagittarius",0,10],Venus:["Libra",0,15],Saturn:["Aquarius",0,20]};
+const ORB={Moon:12,Mars:17,Mercury:14,Jupiter:11,Venus:10,Saturn:15};
+const ASP={Mars:[4,7,8],Jupiter:[5,7,9],Saturn:[3,7,10]};
+const NAT={Sun:["Authority, government, status","Father, heart, vitality"],Moon:["Home comfort, public image","Mother, mind, emotions"],Mars:["Land, property, engineering","Younger siblings, courage, blood"],Mercury:["Business, accounts, education","Maternal uncle, speech, nerves, skin"],Jupiter:["Wealth, advisory, gold","Children, guru, liver (husband if female chart)"],Venus:["Vehicles, luxury, arts","Spouse, sensual life, kidney and reproductive health"],Saturn:["Service, labour, long-term assets","Elders, servants, longevity, chronic ailments"],Rahu:["Foreign, tech, unconventional gain","Obsession, toxins, allergies"],Ketu:["Detachment from assets","Sleep, spiritual inclination"]};
+const ORDER=["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"],AB={Sun:"Su",Moon:"Mo",Mars:"Ma",Mercury:"Me",Jupiter:"Ju",Venus:"Ve",Saturn:"Sa",Rahu:"Ra",Ketu:"Ke"};
+const lon=(a)=>S.indexOf(a[0])*30+a[1]+(a[2]||0)/60;
+const fm=(l)=>{const d=l%30;return Math.floor(d)+"°"+String(Math.floor((d%1)*60)).padStart(2,"0")+"′"};
+const sg=(l)=>Math.floor(l/30);
+function navamsa(l){const s=sg(l),i=Math.floor((l%30)/(30/9));return ([0,9,6,3][s%4]+i)%12}
+function avastha(l){const i=Math.floor((l%30)/6),n=["Bala","Kumara","Yuva","Vriddha","Mrita"];return sg(l)%2==0?n[i]:n[4-i]}
+function dignity(p,l){if(p=="Rahu"||p=="Ketu")return"";const s=S[sg(l)],d=l%30,m=MT[p];
+ if(EX[p]==s)return"Exalted";if(DB[p]==s)return"Debilitated";if(m&&m[0]==s&&d>=m[1]&&d<m[2])return"Moolatrikona";if(SL[sg(l)]==p)return"Own sign";return""}
+const dt=(d)=>d.toLocaleDateString("en-GB",{month:"short",year:"numeric"});
+function render(){
+ const D=DATA,L=lon(D.lagna),LS=sg(L),pos={},retro={};
+ for(const p in D.planets){pos[p]=lon(D.planets[p]);retro[p]=D.planets[p][3]=="R"}
+ pos.Ketu=(pos.Rahu+180)%360;retro.Rahu=retro.Ketu=true;
+ const H=(l)=>((sg(l)-LS+12)%12)+1,hs=(n)=>S[(LS+n-1)%12],hl=(n)=>SL[(LS+n-1)%12];
+ const ruled=(p)=>[1,2,3,4,5,6,7,8,9,10,11,12].filter(n=>hl(n)==p);
+ const comb=(p)=>{if(!ORB[p]||!pos.Sun)return false;let d=Math.abs(pos[p]-pos.Sun);d=Math.min(d,360-d);let o=ORB[p];if(retro[p]&&(p=="Mercury"||p=="Venus"))o-=2;return d<=o};
+ const aspH=(p)=>{const h=H(pos[p]);let k=ASP[p]||((p=="Rahu"||p=="Ketu")&&D.rahuKetuFullAspects?[5,7,9]:[7]);return k.map(x=>((h+x-2)%12)+1)};
+ const tn=(l)=>{const n=Math.floor(l/(360/27));return{n:NAK[n],p:Math.floor((l%(360/27))/(360/108))+1,l:DL[n%9]}};
+ const inH=(n)=>ORDER.filter(p=>H(pos[p])==n);
+ // chart
+ const cell=(si)=>{const n=((si-LS+12)%12)+1,ps=ORDER.filter(p=>sg(pos[p])==si).map(p=>`<b>${AB[p]}${retro[p]&&p!="Rahu"&&p!="Ketu"?" (R)":""}</b>${fm(pos[p])}`).join("");
+  return`<div class="${si==LS?"lg":""}"><small><span>${S[si].slice(0,3)}</span><span>${n}H</span></small>${si==LS?`<b>Lagna</b>${fm(L)}<br>`:""}${ps}</div>`};
+ const t=Math.floor(((pos.Moon-pos.Sun+360)%360)/12)+1,mn=tn(pos.Moon);
+ let ch=`<div class="ch">${[11,0,1,2].map(cell).join("")}${cell(10)}<div class="ctr"><b>${D.title}</b>${D.birth.name}<br>${D.birth.date} ${D.birth.time}<br>${D.birth.place} · ${D.birth.ayanamsa}<br>Moon: ${S[sg(pos.Moon)]}, ${mn.n} ${mn.p}<br>${t<=15?"Shukla":"Krishna"} tithi ${t<=15?t:t-15}</div>${cell(3)}${cell(9)}${cell(4)}${[8,7,6,5].map(cell).join("")}</div>`;
+ // auto facts
+ const F=[];const lv=(l)=>navamsa(l)==sg(l);
+ if(lv(L))F.push("Lagna vargottama");
+ ORDER.forEach(p=>{if(lv(pos[p]))F.push(p+" vargottama");if(comb(p))F.push(p+" combust");const d=dignity(p,pos[p]);if(d)F.push(p+" "+d.toLowerCase())});
+ for(let i=0;i<9;i++)for(let j=i+1;j<9;j++){const a=ORDER[i],b=ORDER[j];if(a=="Rahu"&&b=="Ketu")continue;if(sg(pos[a])==sg(pos[b])){const o=Math.abs(pos[a]-pos[b]);if(o<=5)F.push(`${a}–${b} conjunction ${o.toFixed(1)}°`)}}
+ if(sg(pos.Jupiter)==sg(pos.Rahu))F.push("Guru Chandala (Jupiter with Rahu)");
+ if(sg(pos.Sun)==sg(pos.Mercury))F.push("Budhaditya (Sun with Mercury)");
+ if([0,3,6,9].includes((sg(pos.Jupiter)-sg(pos.Moon)+12)%12))F.push("Gajakesari (Jupiter in kendra from Moon)");
+ const mal=["Sun","Mars","Saturn","Rahu","Ketu"];
+ const pk=(a,b)=>{const x=inH(a).filter(p=>mal.includes(p)),y=inH(b).filter(p=>mal.includes(p));return x.length&&y.length&&!inH(1).some(p=>mal.includes(p))};
+ if(pk(2,12))F.push("Papakartari on Lagna");
+ for(let i=0;i<7;i++)for(let j=i+1;j<7;j++){const a=ORDER[i],b=ORDER[j];if(SL[sg(pos[a])]==b&&SL[sg(pos[b])]==a)F.push(`Parivartana ${a}–${b}`)}
+ const l9=hl(9),l10=hl(10);if(l9==l10||sg(pos[l9])==sg(pos[l10]))F.push(`9th and 10th lords linked (${l9}, ${l10})`);
+ const facts=`<div class="facts">${F.map(x=>`<span>${x}</span>`).join("")}</div>`;
+ // planets table
+ const rows=["Lagna",...ORDER].map(p=>{const l=p=="Lagna"?L:pos[p];if(p=="Lagna")return`<tr><td><b>Lagna</b></td><td>${S[LS]} ${fm(L)}, 1H</td><td>${tn(L).n} ${tn(L).p} · D9 ${S[navamsa(L)]}</td><td>Lord ${hl(1)} in ${H(pos[hl(1)])}H</td><td>${lv(L)?"Vargottama":""}</td><td colspan="2"></td><td></td></tr>`;
+  const n=tn(l),fl=[dignity(p,l),retro[p]&&p!="Rahu"&&p!="Ketu"?"Retrograde":"",lv(l)?"Vargottama":"",comb(p)?"Combust":"",p!="Rahu"&&p!="Ketu"?avastha(l)+" avastha":""].filter(Boolean).join(", "),
+  v=D.verdicts[p]||{};return`<tr><td><b>${p}</b></td><td>${S[sg(l)]} ${fm(l)}, ${H(l)}H</td><td>${n.n} ${n.p} (${n.l}) · D9 ${S[navamsa(l)]}</td><td>${ruled(p).map(x=>x+"L").join(" + ")||"—"}</td><td>${fl}</td><td>${NAT[p][0]}</td><td>${NAT[p][1]}</td><td>${v.v?`<span class="chip ${v.v}">${{s:"Strong",m:"Mixed",w:"Weak"}[v.v]}</span> `:""}${v.text||'<span class="todo">add verdict</span>'}</td></tr>`}).join("");
+ const pt=`<div class="wrap"><table><tr><th>Planet</th><th>Position</th><th>Nakshatra · D9</th><th>Rules</th><th>Dignity and flags</th><th>Jada karaka</th><th>Uyir karaka</th><th>Verdict</th></tr>${rows}</table></div>`;
+ // dasha
+ const Y=365.2425*864e5,b=new Date(D.birth.date+"T"+(D.birth.time||"00:00")),start=DL.indexOf(mn.l),frac=(pos.Moon%(360/27))/(360/27);
+ let cur=new Date(+b+YR[mn.l]*(1-frac)*Y),md=[[mn.l,b,cur]];
+ for(let i=1;i<9;i++){const k=DL[(start+i)%9],e=new Date(+cur+YR[k]*Y);md.push([k,cur,e]);cur=e}
+ const now=new Date(),cm=md.find(x=>now>=x[1]&&now<x[2]);
+ const ad=(m)=>{let t0=m[1],j=DL.indexOf(m[0]);return DL.map((_,k)=>DL[(j+k)%9]).map(a=>{const t1=new Date(+t0+YR[m[0]]*YR[a]/120*Y),r=[a,t0,t1];t0=t1;return r})};
+ const dr=(r,cls)=>`<tr${cls?` style="font-weight:700"`:""}><td>${r[0]}</td><td>${dt(r[1])}</td><td>${dt(r[2])}</td></tr>`;
+ const ds=`<p class="mut">Vimshottari from Moon (${mn.n}, ${mn.l} dasha at birth). Dates shift with birth-time error.</p><div class="wrap"><table><tr><th>Mahadasha</th><th>From</th><th>To</th></tr>${md.map(r=>dr(r,r==cm)).join("")}</table></div>${cm?`<h3 style="margin-top:14px">Sub-periods in ${cm[0]} dasha</h3><div class="wrap"><table><tr><th>Antardasha</th><th>From</th><th>To</th></tr>${ad(cm).map(r=>dr(r,now>=r[1]&&now<r[2])).join("")}</table></div>`:""}`;
+ // houses
+ const fn=(p)=>{const l=pos[p];return`${p} in ${H(l)}H ${S[sg(l)]}${dignity(p,l)?" ("+dignity(p,l).toLowerCase()+")":""}`};
+ const hc=[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const x=D.houses[n]||{},occ=inH(n),ain=ORDER.filter(p=>aspH(p).includes(n)&&H(pos[p])!=n);
+  const td=(v)=>v?v:'<span class="todo">add</span>';
+  return`<div class="h ${x.v||""}"><h3>${n}H ${hs(n)} ${x.v?`<span class="chip ${x.v}">${x.chip||""}</span>`:""}</h3>
+  <p><b>Lord</b> ${fn(hl(n))}. <b>Occupants</b> ${occ.join(", ")||"none"}. <b>Aspects in</b> ${ain.join(", ")||"none"}. <b>Karaka</b> ${x.karaka||'<span class="todo">add</span>'}</p>
+  <p><b>Jada</b> ${td(x.jada)} <b>Uyir</b> ${td(x.uyir)}</p><div class="pred">${td(x.pred)}</div></div>`}).join("");
+ document.getElementById("app").innerHTML=`<h1>${D.title}</h1><p class="mut">Positions entered by hand; everything else is computed. Strength is a qualitative ledger, not Shadbala.</p>
+ <h2>South Indian chart (Rasi)</h2>${ch}${facts}
+ <h2>Bottom line</h2><div class="box"><ul>${D.bottom.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <h2>Planets, karakatvas and strength</h2>${pt}<h2>Timeline</h2>${ds}
+ <h2>Bhava by bhava</h2>${hc}<h2>Corrections and assumptions</h2><div class="box"><ul>${D.notes.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <h2>Edit data</h2><p class="mut">Paste a full DATA object as JSON and press Apply. Or edit the DATA block in this file.</p><textarea id="ta">${JSON.stringify(D,null,1).replace(/</g,"&lt;")}</textarea><br><button onclick="try{Object.assign(DATA,JSON.parse(document.getElementById('ta').value));render()}catch(e){alert('Invalid JSON: '+e.message)}">Apply</button>`;
+}
+render();
+</script></body></html>
